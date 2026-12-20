@@ -10,9 +10,9 @@ const EXPLORE = [
 ];
 const ABOUT = [
   ['About', '/about.html'],
-  ['Evidence guide', '/evidence-guide.html'],
   ['Verified brands', '/brands.html'],
-  ['Transparency', '/transparency.html'],
+];
+const LEGAL = [
   ['Terms', '/terms.html'],
   ['Privacy', '/privacy.html'],
 ];
@@ -28,7 +28,7 @@ async function expectFooterNav(page) {
   await expect(footer).toHaveCount(1);
   await expect(footer.getByRole('heading', { name: 'Explore' })).toBeVisible();
   await expect(footer.getByRole('heading', { name: 'About' })).toBeVisible();
-  for (const [name, href] of EXPLORE.concat(ABOUT)) {
+  for (const [name, href] of EXPLORE.concat(ABOUT).concat(LEGAL)) {
     const link = footer.getByRole('link', { name, exact: true });
     await expect(link).toHaveAttribute('href', href);
     const box = await link.boundingBox();
@@ -36,17 +36,20 @@ async function expectFooterNav(page) {
     expect(box.height, name + ' height').toBeGreaterThanOrEqual(44);
   }
   await expect(footer.locator('a[href="mailto:editorial@supplementscore.org"]')).toHaveText('Contact');
+  await expect(footer.locator('a[href="/evidence-guide.html"]')).toHaveCount(0);
+  await expect(footer.locator('a[href="/transparency.html"]')).toHaveCount(0);
   await expect(footer.locator('a', { hasText: 'Topics' })).toHaveCount(0);
   await expect(footer.locator('a', { hasText: "How it's made" })).toHaveCount(0);
 }
 
-test('homepage keeps the trust strip, one h1, and search-led paths', async ({ page }, testInfo) => {
+test('homepage keeps the trust strip, one h1, and a search-led hero', async ({ page }, testInfo) => {
   await goto(page, '/');
   await page.waitForSelector('#s-content .sc', { timeout: 60000 });
   await expectFooterNav(page);
   await expect(page.locator('h1')).toHaveCount(1);
   await expect(page.locator('#ix-hero-search')).toBeVisible();
-  await expect(page.locator('.ix-paths a')).toHaveCount(4);
+  await expect(page.locator('.ix-paths')).toHaveCount(0);
+  await expect(page.locator('.ix-hero a', { hasText: /^(Browse|Conditions|Compare|Research)$/ })).toHaveCount(0);
   if (testInfo.project.name === 'desktop') {
     await expect(page.locator('.beta-bar')).toBeVisible();
   }
@@ -85,6 +88,44 @@ test('footer search opens the search page', async ({ page }) => {
   await page.locator('footer.site-footer a[href="/search.html"]').click();
   await page.waitForURL(/\/search\.html/);
   await expect(page.locator('#sr-q')).toBeVisible();
+});
+
+test('footer research opens the research view from home and a subpage', async ({ page }) => {
+  await goto(page, '/');
+  await page.waitForSelector('footer.site-footer');
+  await page.locator('footer.site-footer a[href="/#research"]').click();
+  await expect(page).toHaveURL(/#research/);
+  await expect(page.locator('#research-view')).toBeVisible();
+  await expect(page.locator('#rh-root')).toBeVisible();
+
+  await goto(page, '/about.html');
+  await page.waitForSelector('main.ab-wrap h1');
+  await page.locator('footer.site-footer a[href="/#research"]').click();
+  await expect(page).toHaveURL(/\/#research/);
+  await expect(page.locator('#research-view')).toBeVisible();
+});
+
+test('desktop footer is a compact multi-column band', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'desktop', 'desktop footer layout');
+  await goto(page, '/');
+  await page.waitForSelector('footer.site-footer');
+  const box = await page.evaluate(() => {
+    const footer = document.querySelector('footer.site-footer');
+    const brand = document.querySelector('.site-footer-brand-col').getBoundingClientRect();
+    const explore = [...document.querySelectorAll('.site-footer-col')][0].getBoundingClientRect();
+    const about = [...document.querySelectorAll('.site-footer-col')][1].getBoundingClientRect();
+    return {
+      height: Math.round(footer.getBoundingClientRect().height),
+      brandRight: Math.round(brand.right),
+      exploreLeft: Math.round(explore.left),
+      aboutLeft: Math.round(about.left),
+      sameRow: Math.abs(brand.top - explore.top) < 24 && Math.abs(explore.top - about.top) < 24,
+    };
+  });
+  expect(box.height, JSON.stringify(box)).toBeLessThan(420);
+  expect(box.sameRow, JSON.stringify(box)).toBe(true);
+  expect(box.exploreLeft).toBeGreaterThan(box.brandRight - 8);
+  expect(box.aboutLeft).toBeGreaterThan(box.exploreLeft);
 });
 
 test('article pages keep a footer landmark', async ({ page }) => {

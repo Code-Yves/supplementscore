@@ -95,21 +95,18 @@ test('money and corrections links land on sections that still exist', async ({ p
   await expect(page.locator('#transparency h2')).toHaveText('Transparency');
 });
 
-test('the transparency link is in the footer, not the homepage body', async ({ page }) => {
+test('the how-it-is-made page stays reachable from About, not the footer', async ({ page }) => {
   await goto(page, '/');
   await page.waitForSelector('footer.site-footer');
-  const placement = await page.evaluate(() => {
-    const links = [...document.querySelectorAll('a[href="/transparency.html"]')];
-    return {
-      total: links.length,
-      outsideFooter: links.filter((a) => !a.closest('footer')).length,
-      footerText: links.filter((a) => a.closest('footer')).map((a) => a.textContent.replace(/\s+/g, ' ').trim()),
-    };
-  });
-  expect(placement.outsideFooter, JSON.stringify(placement)).toBe(0);
-  expect(placement.total).toBeGreaterThan(0);
-  expect(placement.footerText.join(' ')).toContain('Transparency');
-  expect(placement.footerText.join(' ')).not.toContain('How SupplementScore is made');
+  await expect(page.locator('footer.site-footer a[href="/transparency.html"]')).toHaveCount(0);
+  await goto(page, '/about.html');
+  await page.waitForSelector('main.ab-wrap h1');
+  const link = page.locator('main.ab-wrap a[href="/transparency.html"]');
+  await expect(link.first()).toBeVisible();
+  await expect(link).toHaveCount(2);
+  await expect(link.first()).toHaveText('How SupplementScore is made');
+  await goto(page, '/transparency.html');
+  await expect(page.locator('h1')).toHaveText('How SupplementScore is made');
 });
 
 test('this page uses About’s heading size and the 8px spacing', async ({ page }) => {

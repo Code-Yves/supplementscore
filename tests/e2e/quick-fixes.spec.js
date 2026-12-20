@@ -5,11 +5,13 @@ test.beforeEach(async ({ page }) => {
   await install(page);
 });
 
-test('footer splits Terms and Privacy and lists the contact email', async ({ page }) => {
+test('footer keeps Terms and Privacy on the legal line and lists the contact email', async ({ page }) => {
   await goto(page, '/');
   const foot = page.locator('footer.site-footer');
-  await expect(foot.locator('a[href="/terms.html"]')).toHaveText('Terms');
-  await expect(foot.locator('a[href="/privacy.html"]')).toHaveText('Privacy');
+  await expect(foot.locator('.site-footer-bottom a[href="/terms.html"]')).toHaveText('Terms');
+  await expect(foot.locator('.site-footer-bottom a[href="/privacy.html"]')).toHaveText('Privacy');
+  await expect(foot.locator('.site-footer-col a[href="/terms.html"]')).toHaveCount(0);
+  await expect(foot.locator('.site-footer-col a[href="/privacy.html"]')).toHaveCount(0);
   await expect(foot.locator('a[href="mailto:editorial@supplementscore.org"]')).toBeVisible();
 });
 

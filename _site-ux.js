@@ -66,10 +66,23 @@
       var parent = banner.offsetParent || document.documentElement;
       var pr = parent.getBoundingClientRect();
       var border = parseFloat(getComputedStyle(parent).borderLeftWidth) || 0;
-      banner.style.left = (columnLeft() - pr.left - window.scrollX - border) + 'px';
       var h = 32;
+      var left = columnLeft();
+      var top = rowCenter() - h / 2;
+      var mark = document.querySelector('a.ss-wordmark');
+      if (mark) {
+        var mr = mark.getBoundingClientRect();
+        var markTop = mr.top + window.scrollY;
+        var markBottom = mr.bottom + window.scrollY;
+        var overlapsMark = !(left + w < mr.left || left > mr.right || top + h < markTop || top > markBottom);
+        if (overlapsMark) {
+          left = mr.right + 16;
+          top = markTop + (mr.height - h) / 2;
+        }
+      }
       var parentTop = pr.top + window.scrollY;
-      banner.style.top = (rowCenter() - h / 2 - parentTop) + 'px';
+      banner.style.left = (left - pr.left - window.scrollX - border) + 'px';
+      banner.style.top = (top - parentTop) + 'px';
       banner.style.height = h + 'px';
     }
     window.addEventListener('resize', align);

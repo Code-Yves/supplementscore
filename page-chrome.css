@@ -41,11 +41,12 @@
 }
 body.is-modal .ss-mark{display:none}
 .site-footer-col a,
-.site-footer-links a{
+.site-footer-links a,
+.site-footer-legal a{
   display:inline-flex;
   align-items:center;
   min-height:44px;
-  padding:8px 0;
+  padding:0;
   box-sizing:border-box;
 }
 .ssux-bc{

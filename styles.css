@@ -2882,15 +2882,8 @@ button:focus-visible{outline:2px solid var(--color-brand);outline-offset:2px}
 .site-footer{
   background:var(--color-brand);
   color:rgba(248,244,237,.94);
-  /* 2026-05-23 — Top padding bumped from 0 → 40px. The Direction B
-     centered footer leads with the brand mark; with 0 top padding the
-     brand was sitting flush against the cream→teal boundary, making it
-     look clipped/orphaned at the top edge of the footer band. 40px gives
-     it the same breathing room as the contributor section gets below. */
-  padding:40px 1.5rem 24px;
-  /* 64px → 36px. 64px was leaving ~128px total stacked gap below the
-     Articles list (combined with .articles-section bottom padding). */
-  margin:36px -1rem 0;
+  padding:20px 1.5rem 16px;
+  margin:24px -1rem 0;
   width:calc(100% + 2rem);
   box-sizing:border-box;
   font-family:inherit;
@@ -2903,16 +2896,12 @@ button:focus-visible{outline:2px solid var(--color-brand);outline-offset:2px}
 }
 .site-footer-inner{
   max-width:1024px;margin:0 auto;
-  text-align:center;
+  text-align:left;
 }
-/* 2026-05-23 — .site-footer-grid rules retired (footer is now a centered
-   single-column layout per Direction B). The 3×3 link grid was replaced by
-   .site-footer-links (inline-flex row, see below). The grid classes are no
-   longer emitted by _partials/footer.html; the old selectors remain harmless
-   if any legacy page snapshot still references them. */
+.site-footer-brand-col{min-width:0}
 .site-footer-brand-row{
   display:inline-flex;align-items:center;gap:0;
-  margin:0 auto;
+  margin:0;
   min-height:44px;
   text-decoration:none;
   color:inherit;
@@ -2943,18 +2932,16 @@ button:focus-visible{outline:2px solid var(--color-brand);outline-offset:2px}
 
 .site-footer-nav{
   display:grid;
-  grid-template-columns:repeat(2,minmax(0,220px));
-  justify-content:center;
-  gap:24px 48px;
-  padding:24px 0;
-  border-bottom:0.5px solid rgba(248,244,237,.12);
-  margin:16px auto 28px;
-  max-width:560px;
+  grid-template-columns:1fr 1fr;
+  gap:8px 24px;
+  padding:8px 0 0;
+  margin:8px 0 0;
+  max-width:none;
   text-align:left;
 }
 .site-footer-h{
   font-size:12px;letter-spacing:.12em;text-transform:uppercase;
-  font-weight:700;margin:0 0 8px;color:#F8F4ED;
+  font-weight:700;margin:0 0 4px;color:#F8F4ED;
 }
 .site-footer-col{display:flex;flex-direction:column;gap:0}
 .site-footer-col a,
@@ -2964,15 +2951,29 @@ button:focus-visible{outline:2px solid var(--color-brand);outline-offset:2px}
   letter-spacing:0;text-transform:none;
   line-height:1.3;
   display:inline-flex;align-items:center;
-  min-height:44px;padding:8px 0;box-sizing:border-box;
+  min-height:44px;padding:0;box-sizing:border-box;
   transition:color .12s;
 }
 .site-footer-col a:focus-visible,
 .site-footer-links a:focus-visible{outline:2px solid #F8F4ED;outline-offset:2px}
 .site-footer-col a:hover,
 .site-footer-links a:hover{color:#F8F4ED;text-decoration:underline;text-underline-offset:3px}
-@media(max-width:600px){
-  .site-footer-nav{grid-template-columns:1fr 1fr;gap:16px 24px;padding:16px 0;margin-bottom:24px}
+@media(min-width:768px){
+  .site-footer-inner{
+    display:grid;
+    grid-template-columns:minmax(240px,1.35fr) minmax(0,1fr) minmax(0,1fr);
+    gap:8px 32px;
+    align-items:start;
+  }
+  .site-footer-nav{
+    display:contents;
+    padding:0;
+    margin:0;
+  }
+  .site-footer-bottom{grid-column:1 / -1}
+}
+@media(max-width:767px){
+  .site-footer-nav{grid-template-columns:1fr 1fr;gap:4px 20px;padding:4px 0 0;margin:4px 0 0}
 }
 /* Beta badge inside a footer link (e.g. Profile (Beta)) — slightly smaller,
    lighter weight, no letter-spacing so it reads as parenthetical, not a label. */
@@ -2981,14 +2982,14 @@ button:focus-visible{outline:2px solid var(--color-brand);outline-offset:2px}
   text-transform:none;margin-left:4px;
 }
 .site-footer-bottom{
-  /* Direction B (2026-05-23) — disclaimer at the bottom of the centered
-     column. grid-column was retired with the .site-footer-grid block; the
-     parent .site-footer-inner is no longer a grid. Hairline above separates
-     the legal line from the contributor band; natural wrapping at all widths
-     so the disclaimer can breathe even on the 800px-capped desktop layout. */
   border-top:0.5px solid rgba(248,244,237,.18);
-  margin-top:8px;padding-top:16px;
-  font-size:12px;color:#F8F4ED;text-align:center;line-height:1.6;
+  margin-top:12px;padding-top:8px;
+  font-size:12px;color:#F8F4ED;text-align:left;line-height:1.5;
+}
+.site-footer-legal{white-space:nowrap}
+.site-footer-legal a{
+  display:inline-flex;align-items:center;min-height:44px;
+  color:inherit;text-decoration:underline;text-underline-offset:2px;
 }
 /* 2026-05-23 — Inline links inside the legal bottom line (e.g. "Terms &
    Privacy" — moved here from the main nav row). Inherit the surrounding
@@ -3017,8 +3018,8 @@ body.tab-supplements #nav-search-pill{display:none !important}
    middle of the footer column, between the inline link row and the legal
    disclaimer. Was a 1fr+240px side-by-side grid sitting at the TOP. ── */
 .site-footer-contrib{
-  max-width:540px;margin:0 auto;
-  padding:0 0 28px;
+  max-width:360px;margin:8px 0 0;
+  padding:0;
 }
 /* .site-footer-contrib-inner / .site-footer-contrib-text rules retired —
    the new markup nests the eyebrow / title / desc / form directly inside
@@ -3028,23 +3029,19 @@ body.tab-supplements #nav-search-pill{display:none !important}
 .site-footer-contrib-text{display:contents}
 .site-footer-contrib-eyebrow{
   font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
-  color:#F8F4ED;margin-bottom:8px;
+  color:#F8F4ED;margin-bottom:4px;
 }
 .site-footer-contrib-title{
-  font-size:20px;font-weight:600;color:#F8F4ED;line-height:1.25;margin-bottom:8px;
+  font-size:16px;font-weight:600;color:#F8F4ED;line-height:1.25;margin-bottom:4px;
   letter-spacing:-.2px;
 }
 .site-footer-contrib-desc{
-  /* Direction B (2026-05-23, updated) — wider cap so the description
-     reads as a single line on desktop. Mobile naturally wraps. */
-  font-size:13px;line-height:1.6;color:#F8F4ED;
-  max-width:720px;margin:0 auto 16px;
+  font-size:13px;line-height:1.45;color:#F8F4ED;
+  max-width:360px;margin:0 0 8px;
 }
-/* Inline form on desktop (input + button side by side, centered). Stacks
-   on phones for tap-target comfort. */
 .site-footer-contrib-form{
   display:flex;flex-direction:row;gap:8px;
-  max-width:420px;margin:0 auto;
+  max-width:360px;margin:0;
 }
 .site-footer-contrib-form input{flex:1;min-width:0}
 /* Send control and email field are a 44px tap target on every viewport. */
@@ -3081,7 +3078,9 @@ body.tab-supplements #nav-search-pill{display:none !important}
 /* Phone — keep form inline (was column-stack with full-width button); the
    icon button is small enough that stacking is no longer needed. */
 @media(max-width:600px){
-  .site-footer-contrib-form{flex-direction:row;max-width:340px}
+  .site-footer{padding:16px 16px calc(42px + 18px + 16px)}
+  .site-footer-contrib-form{flex-direction:row;max-width:none}
+  .site-footer-contrib{max-width:none}
 }
 
 /* ============================================================
@@ -4496,6 +4495,9 @@ main.sk-wrap .ar-faq > p{
 #supplements-view > .container{
   max-width:1024px !important;
 }
+.site-footer-inner{
+  max-width:1024px !important;
+}
 
 /* Phone: one 16px gutter. Inner wrappers do not add a second inset. */
 @media (max-width:600px){
@@ -4503,13 +4505,15 @@ main.sk-wrap .ar-faq > p{
   main.det-wrap,.det-page,.det-hero,.det-prose,.hub-wrap{
     padding-left:0 !important;padding-right:0 !important;
   }
-  .site-footer-links a{
-    display:inline-flex;align-items:center;justify-content:center;
-    min-height:44px;padding:12px 8px;box-sizing:border-box;
+  .site-footer-links a,
+  .site-footer-col a,
+  .site-footer-legal a{
+    display:inline-flex;align-items:center;
+    min-height:44px;padding:0;box-sizing:border-box;
   }
   .site-footer-bottom a{
     display:inline-flex;align-items:center;min-height:44px;
-    padding:12px 4px;box-sizing:border-box;
+    padding:0 4px;box-sizing:border-box;
   }
   .site-footer-contrib-form input,
   .site-footer-contrib-form button{

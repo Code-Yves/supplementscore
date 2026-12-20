@@ -100,10 +100,10 @@
   <style>
     html {color-scheme:light}
   </style>
-  <link rel="stylesheet" href="/critical.css?v=4e65d94f">
+  <link rel="stylesheet" href="/critical.css?v=287cfafd">
 <link rel="stylesheet" href="/article-critical.css?v=310478d6">
 <script>document.documentElement.classList.add("rc-hold")</script>
-<noscript><link rel="stylesheet" href="../styles.css?v=081b6c6e"></noscript>
+<noscript><link rel="stylesheet" href="../styles.css?v=e7eb2e22"></noscript>
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png">
   <meta name="theme-color" content="#155A50">
@@ -144,7 +144,7 @@
 })();
 </script>
 <script>/* If rendered inside an iframe (e.g. via supplement-modal), hide the page-level close X so it doesn't stack with the outer modal's own X. */if(window.self!==window.top){document.documentElement.classList.add("is-embedded");}</script>
-  <script src="../_site-ux.js?v=0ac205b6" defer></script>
+  <script src="../_site-ux.js?v=39b1ec09" defer></script>
   <!-- SEO-BC-SCHEMA:start -->
   <script type="application/ld+json">
 {
@@ -178,7 +178,7 @@
   <meta name="rc-prev" content="./omega-3-for-pediatric-adhd-the-2024-2025-meta-analysis-evidence.html">
   <meta name="rc-next" content="./orac-antioxidant-supplement-claims-why-the-usda-removed-the-database.html">
   <!-- RC_PREVNEXT:end -->
-<link rel="stylesheet" href="/page-chrome.css?v=db152c5f">
+<link rel="stylesheet" href="/page-chrome.css?v=7433c835">
 </head>
 <body>
 <!-- SS_MARK_BEGIN -->
@@ -319,12 +319,24 @@
 <!-- SS_FOOTER_BEGIN -->
 <footer class="site-footer" role="contentinfo">
   <div class="site-footer-inner">
-    <a class="site-footer-brand-row" href="/">
-      <span class="site-footer-leaf" aria-hidden="true">
-        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 19C5 11 11 5 19 5C19 13 13 19 5 19Z"/></svg>
-      </span>
-      <span class="site-footer-brand">SupplementScore<span class="site-footer-brand-tld">.org</span></span>
-    </a>
+    <div class="site-footer-brand-col">
+      <a class="site-footer-brand-row" href="/">
+        <span class="site-footer-leaf" aria-hidden="true">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 19C5 11 11 5 19 5C19 13 13 19 5 19Z"/></svg>
+        </span>
+        <span class="site-footer-brand">SupplementScore<span class="site-footer-brand-tld">.org</span></span>
+      </a>
+      <div class="site-footer-contrib">
+        <div class="site-footer-contrib-eyebrow">Independent · No industry funding</div>
+        <div class="site-footer-contrib-title">Help build the database</div>
+        <div class="site-footer-contrib-desc">Clinicians, researchers, developers, help us improve this site.</div>
+        <form class="site-footer-contrib-form" onsubmit="return ssFooterContrib(event)" novalidate>
+          <input type="email" placeholder="your@email.com" aria-label="Your email address" required>
+          <button type="submit" aria-label="Send" title="Send"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
+          <div class="site-footer-contrib-success" role="status" aria-live="polite">✓ Thanks! We'll be in touch.</div>
+        </form>
+      </div>
+    </div>
     <nav class="site-footer-nav" aria-label="Footer">
       <div class="site-footer-col">
         <h2 class="site-footer-h">Explore</h2>
@@ -337,25 +349,11 @@
       <div class="site-footer-col">
         <h2 class="site-footer-h">About</h2>
         <a href="/about.html">About</a>
-        <a href="/evidence-guide.html">Evidence guide</a>
         <a href="/brands.html">Verified brands</a>
-        <a href="/transparency.html">Transparency</a>
-        <a href="/terms.html">Terms</a>
-        <a href="/privacy.html">Privacy</a>
         <a href="mailto:editorial@supplementscore.org">Contact</a>
       </div>
     </nav>
-    <div class="site-footer-contrib">
-      <div class="site-footer-contrib-eyebrow">Independent · No industry funding</div>
-      <div class="site-footer-contrib-title">Help build the database</div>
-      <div class="site-footer-contrib-desc">Clinicians, researchers, developers, help us improve this site.</div>
-      <form class="site-footer-contrib-form" onsubmit="return ssFooterContrib(event)" novalidate>
-        <input type="email" placeholder="your@email.com" aria-label="Your email address" required>
-        <button type="submit" aria-label="Send" title="Send"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
-        <div class="site-footer-contrib-success" role="status" aria-live="polite">✓ Thanks! We'll be in touch.</div>
-      </form>
-    </div>
-    <div class="site-footer-bottom">© 2026 SupplementScore · CC-BY 4.0 · No ads, sponsors, or affiliate links · Educational reference, not medical advice. Always consult a clinician before changing your supplement regimen.</div>
+    <div class="site-footer-bottom">© 2026 SupplementScore · CC-BY 4.0 · No ads, sponsors, or affiliate links · Educational reference, not medical advice. Always consult a clinician before changing your supplement regimen. <span class="site-footer-legal"><a href="/terms.html">Terms</a><span aria-hidden="true"> · </span><a href="/privacy.html">Privacy</a></span></div>
   </div>
 <script>
 /* Footer contributor form — small handler shared by every page that ships the
@@ -391,7 +389,7 @@ window.ssFooterContrib = window.ssFooterContrib || function(e){
 /* Full stylesheet and the research header load after first paint. Header space is already reserved. */
 (function(){
   function start(){
-    var l=document.createElement("link"); l.rel="stylesheet"; l.href="../styles.css?v=081b6c6e"; document.head.appendChild(l);
+    var l=document.createElement("link"); l.rel="stylesheet"; l.href="../styles.css?v=e7eb2e22"; document.head.appendChild(l);
     var s=document.createElement("script"); s.src="../_research-chrome.js?v=1624db6f"; s.async=false; document.body.appendChild(s);
   }
   setTimeout(start, 300);

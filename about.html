@@ -25,10 +25,10 @@
   <meta name="robots" content="index, follow">
   <script>document.documentElement.setAttribute('data-theme','light');</script>
   <style>html{color-scheme:light}</style>
-  <link rel="stylesheet" href="/critical.css?v=4e65d94f">
+  <link rel="stylesheet" href="/critical.css?v=287cfafd">
   <link rel="stylesheet" href="/article-critical.css?v=310478d6">
-  <link rel="stylesheet" href="/styles.css?v=081b6c6e">
-  <link rel="stylesheet" href="/page-chrome.css?v=db152c5f">
+  <link rel="stylesheet" href="/styles.css?v=e7eb2e22">
+  <link rel="stylesheet" href="/page-chrome.css?v=7433c835">
   <style>
     body{background:var(--color-background-primary);color:var(--color-text-primary)}
     .ab-jump{position:sticky;top:0;z-index:35;background:var(--color-background-primary,#fff);border-bottom:1px solid var(--color-border-tertiary,#e6e4df)}
@@ -111,7 +111,7 @@
       .ab-cta-row{flex-direction:column;align-items:stretch}
     }
   </style>
-  <script src="/_site-ux.js?v=0ac205b6" defer></script>
+  <script src="/_site-ux.js?v=39b1ec09" defer></script>
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"AboutPage","name":"About","url":"https://supplementscore.org/about.html","dateModified":"2026-10-21","publisher":{"@type":"Organization","name":"SupplementScore","url":"https://supplementscore.org"},"description":"Who runs SupplementScore, how scores are calculated, and how the site is funded. No affiliate income."}
   </script>
@@ -520,6 +520,8 @@
       <li><a href="#methodology">Methodology</a> — how a score is built.</li>
       <li><a href="#funding">How study funding changes a score</a>, and <a href="#editorial">who writes the pages</a>.</li>
       <li><a href="/brands.html">Verified brands</a> — product-level certification listings.</li>
+      <li><a href="/evidence-guide.html">Evidence guide</a> — popular plain-language trial summaries.</li>
+      <li><a href="/transparency.html">How SupplementScore is made</a> — study count and how the pages are written.</li>
       <li><a href="/privacy.html">Privacy policy</a>.</li>
       <li><a href="/terms.html">Terms</a> — the site does not endorse a brand or a retailer.</li>
     </ul>
@@ -661,12 +663,24 @@ function submitContrib(){
 <!-- SS_FOOTER_BEGIN -->
 <footer class="site-footer" role="contentinfo">
   <div class="site-footer-inner">
-    <a class="site-footer-brand-row" href="/">
-      <span class="site-footer-leaf" aria-hidden="true">
-        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 19C5 11 11 5 19 5C19 13 13 19 5 19Z"/></svg>
-      </span>
-      <span class="site-footer-brand">SupplementScore<span class="site-footer-brand-tld">.org</span></span>
-    </a>
+    <div class="site-footer-brand-col">
+      <a class="site-footer-brand-row" href="/">
+        <span class="site-footer-leaf" aria-hidden="true">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 19C5 11 11 5 19 5C19 13 13 19 5 19Z"/></svg>
+        </span>
+        <span class="site-footer-brand">SupplementScore<span class="site-footer-brand-tld">.org</span></span>
+      </a>
+      <div class="site-footer-contrib">
+        <div class="site-footer-contrib-eyebrow">Independent · No industry funding</div>
+        <div class="site-footer-contrib-title">Help build the database</div>
+        <div class="site-footer-contrib-desc">Clinicians, researchers, developers, help us improve this site.</div>
+        <form class="site-footer-contrib-form" onsubmit="return ssFooterContrib(event)" novalidate>
+          <input type="email" placeholder="your@email.com" aria-label="Your email address" required>
+          <button type="submit" aria-label="Send" title="Send"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
+          <div class="site-footer-contrib-success" role="status" aria-live="polite">✓ Thanks! We'll be in touch.</div>
+        </form>
+      </div>
+    </div>
     <nav class="site-footer-nav" aria-label="Footer">
       <div class="site-footer-col">
         <h2 class="site-footer-h">Explore</h2>
@@ -679,25 +693,11 @@ function submitContrib(){
       <div class="site-footer-col">
         <h2 class="site-footer-h">About</h2>
         <a href="/about.html">About</a>
-        <a href="/evidence-guide.html">Evidence guide</a>
         <a href="/brands.html">Verified brands</a>
-        <a href="/transparency.html">Transparency</a>
-        <a href="/terms.html">Terms</a>
-        <a href="/privacy.html">Privacy</a>
         <a href="mailto:editorial@supplementscore.org">Contact</a>
       </div>
     </nav>
-    <div class="site-footer-contrib">
-      <div class="site-footer-contrib-eyebrow">Independent · No industry funding</div>
-      <div class="site-footer-contrib-title">Help build the database</div>
-      <div class="site-footer-contrib-desc">Clinicians, researchers, developers, help us improve this site.</div>
-      <form class="site-footer-contrib-form" onsubmit="return ssFooterContrib(event)" novalidate>
-        <input type="email" placeholder="your@email.com" aria-label="Your email address" required>
-        <button type="submit" aria-label="Send" title="Send"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
-        <div class="site-footer-contrib-success" role="status" aria-live="polite">✓ Thanks! We'll be in touch.</div>
-      </form>
-    </div>
-    <div class="site-footer-bottom">© 2026 SupplementScore · CC-BY 4.0 · No ads, sponsors, or affiliate links · Educational reference, not medical advice. Always consult a clinician before changing your supplement regimen.</div>
+    <div class="site-footer-bottom">© 2026 SupplementScore · CC-BY 4.0 · No ads, sponsors, or affiliate links · Educational reference, not medical advice. Always consult a clinician before changing your supplement regimen. <span class="site-footer-legal"><a href="/terms.html">Terms</a><span aria-hidden="true"> · </span><a href="/privacy.html">Privacy</a></span></div>
   </div>
 <script>
 /* Footer contributor form — small handler shared by every page that ships the
