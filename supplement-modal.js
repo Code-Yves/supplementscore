@@ -369,7 +369,7 @@
       var pn = (win && win.location && win.location.pathname) || '';
       var isSupplement = /\/supplement(?:\.html|\/[a-z0-9-]+\.html)$/i.test(pn);
       if (!isSupplement && win && win.document) {
-        var inner = win.document.querySelector('a.ss-pagebar-x, a.pg-close-fab, a.reader-close-fab, a.rc-close, a.hub-close-fab, a.cmp-close-fab, a.d-close-fab');
+        var inner = win.document.querySelector('a.pg-close-fab, a.reader-close-fab, a.rc-close, a.hub-close-fab, a.cmp-close-fab, a.d-close-fab, a.bro-close-fab');
         if (inner && inner.getBoundingClientRect().width > 0) {
           e.preventDefault();
           inner.click();
