@@ -20,7 +20,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="/icons/favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
-<link rel="stylesheet" href="../styles.css?v=081b6c6e">
+<link rel="stylesheet" href="../styles.css?v=e7eb2e22">
 <style>
   .hub-wrap{max-width:980px;margin:0 auto;padding:32px 24px 64px;color:var(--color-text-primary)}
   .hub-kicker{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--color-brand);margin-bottom:8px}
@@ -36,7 +36,7 @@
   .hub-foot{margin-top:36px;padding-top:16px;border-top:1px solid var(--color-border-tertiary);font-size:12.5px;color:var(--color-text-tertiary);line-height:1.6}
   .hub-close-fab{position:fixed;top:18px;right:18px;width:36px;height:36px;border-radius:50%;background:var(--color-background-secondary);border:1px solid var(--color-border-tertiary);display:flex;align-items:center;justify-content:center;color:var(--color-text-secondary);text-decoration:none;z-index:50}
 </style>
-<script src="../_site-ux.js?v=0ac205b6" defer></script>
+<script src="../_site-ux.js?v=39b1ec09" defer></script>
 
   <!-- SEO-BREADCRUMB:start -->
   <script type="application/ld+json">
@@ -60,7 +60,7 @@
 }
   </script>
   <!-- SEO-BREADCRUMB:end -->
-<link rel="stylesheet" href="/page-chrome.css?v=db152c5f">
+<link rel="stylesheet" href="/page-chrome.css?v=7433c835">
   <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png">
 </head>
 <body>
@@ -183,12 +183,24 @@
 <!-- SS_FOOTER_BEGIN -->
 <footer class="site-footer" role="contentinfo">
   <div class="site-footer-inner">
-    <a class="site-footer-brand-row" href="/">
-      <span class="site-footer-leaf" aria-hidden="true">
-        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 19C5 11 11 5 19 5C19 13 13 19 5 19Z"/></svg>
-      </span>
-      <span class="site-footer-brand">SupplementScore<span class="site-footer-brand-tld">.org</span></span>
-    </a>
+    <div class="site-footer-brand-col">
+      <a class="site-footer-brand-row" href="/">
+        <span class="site-footer-leaf" aria-hidden="true">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 19C5 11 11 5 19 5C19 13 13 19 5 19Z"/></svg>
+        </span>
+        <span class="site-footer-brand">SupplementScore<span class="site-footer-brand-tld">.org</span></span>
+      </a>
+      <div class="site-footer-contrib">
+        <div class="site-footer-contrib-eyebrow">Independent · No industry funding</div>
+        <div class="site-footer-contrib-title">Help build the database</div>
+        <div class="site-footer-contrib-desc">Clinicians, researchers, developers, help us improve this site.</div>
+        <form class="site-footer-contrib-form" onsubmit="return ssFooterContrib(event)" novalidate>
+          <input type="email" placeholder="your@email.com" aria-label="Your email address" required>
+          <button type="submit" aria-label="Send" title="Send"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
+          <div class="site-footer-contrib-success" role="status" aria-live="polite">✓ Thanks! We'll be in touch.</div>
+        </form>
+      </div>
+    </div>
     <nav class="site-footer-nav" aria-label="Footer">
       <div class="site-footer-col">
         <h2 class="site-footer-h">Explore</h2>
@@ -201,25 +213,11 @@
       <div class="site-footer-col">
         <h2 class="site-footer-h">About</h2>
         <a href="/about.html">About</a>
-        <a href="/evidence-guide.html">Evidence guide</a>
         <a href="/brands.html">Verified brands</a>
-        <a href="/transparency.html">Transparency</a>
-        <a href="/terms.html">Terms</a>
-        <a href="/privacy.html">Privacy</a>
         <a href="mailto:editorial@supplementscore.org">Contact</a>
       </div>
     </nav>
-    <div class="site-footer-contrib">
-      <div class="site-footer-contrib-eyebrow">Independent · No industry funding</div>
-      <div class="site-footer-contrib-title">Help build the database</div>
-      <div class="site-footer-contrib-desc">Clinicians, researchers, developers, help us improve this site.</div>
-      <form class="site-footer-contrib-form" onsubmit="return ssFooterContrib(event)" novalidate>
-        <input type="email" placeholder="your@email.com" aria-label="Your email address" required>
-        <button type="submit" aria-label="Send" title="Send"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
-        <div class="site-footer-contrib-success" role="status" aria-live="polite">✓ Thanks! We'll be in touch.</div>
-      </form>
-    </div>
-    <div class="site-footer-bottom">© 2026 SupplementScore · CC-BY 4.0 · No ads, sponsors, or affiliate links · Educational reference, not medical advice. Always consult a clinician before changing your supplement regimen.</div>
+    <div class="site-footer-bottom">© 2026 SupplementScore · CC-BY 4.0 · No ads, sponsors, or affiliate links · Educational reference, not medical advice. Always consult a clinician before changing your supplement regimen. <span class="site-footer-legal"><a href="/terms.html">Terms</a><span aria-hidden="true"> · </span><a href="/privacy.html">Privacy</a></span></div>
   </div>
 <script>
 /* Footer contributor form — small handler shared by every page that ships the

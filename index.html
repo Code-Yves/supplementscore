@@ -447,10 +447,7 @@ header.ss-np-banner{display:none}
 .ix-hero h1{font-size:64px;font-weight:700;letter-spacing:-1.8px;line-height:1.04;margin:0 0 16px;max-width:22ch;color:var(--color-text-primary);text-align:left;text-wrap:pretty;text-wrap:balance}
 .ix-hero h1 .ix-hero-em{color:var(--t1c,#155A50)}
 .ix-hero p.lede{font-size:17px;color:var(--color-text-secondary);max-width:62ch;margin:0 0 24px;line-height:1.55;text-align:left;text-wrap:pretty;text-wrap:balance}
-.ix-search{max-width:none;width:100%;margin:0 0 16px;position:relative}
-.ix-paths{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 32px}
-.ix-paths a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border:1px solid #155A50;border-radius:999px;background:#f6f2ea;color:#155A50;font-size:15px;font-weight:650;text-decoration:none;box-sizing:border-box}
-.ix-paths a:hover,.ix-paths a:focus-visible{background:#155A50;color:#f6f2ea;outline:2px solid #155A50;outline-offset:2px}
+.ix-search{max-width:none;width:100%;margin:0 0 24px;position:relative}
 .ix-search input{width:100%;height:48px;padding:0 20px 0 44px;font-family:inherit;font-size:16px;background:var(--color-surface);border:1px solid var(--color-border-tertiary);color:var(--color-text-primary);border-radius:16px;box-sizing:border-box}
 .ix-search .ico{position:absolute;left:18px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:#57534e;z-index:2;pointer-events:none}
 .ix-hero-bg{display:none !important}
@@ -746,7 +743,7 @@ h1,h2,h3,.article-title,.hub-title,.det-h1,.mag-lead h2,.mag-side h2,.mag-side h
 #hero.mag a.mag-arrow{text-decoration:none;color:#155A50}
 
 </style>
-<link rel="preload" href="/styles.css?v=081b6c6e" as="style">
+<link rel="preload" href="/styles.css?v=e7eb2e22" as="style">
 <link rel="preload" href="index.css?v=b605d331" as="style">
 <script>
 /* Apply the full sheets as real stylesheets. Not media=print. */
@@ -757,13 +754,13 @@ h1,h2,h3,.article-title,.hub-title,.det-h1,.mag-lead h2,.mag-side h2,.mag-side h
     link.href=href;
     document.head.appendChild(link);
   }
-  load('/styles.css?v=081b6c6e');
+  load('/styles.css?v=e7eb2e22');
   load('index.css?v=b605d331');
   load('research-hybrid.css');
 })();
 </script>
 <noscript>
-<link rel="stylesheet" href="/styles.css?v=081b6c6e">
+<link rel="stylesheet" href="/styles.css?v=e7eb2e22">
 <link rel="stylesheet" href="index.css?v=b605d331">
 <link rel="stylesheet" href="research-hybrid.css">
 </noscript>
@@ -777,7 +774,7 @@ h1,h2,h3,.article-title,.hub-title,.det-h1,.mag-lead h2,.mag-side h2,.mag-side h
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://unpkg.com https://plausible.io; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https:; connect-src 'self' https://formspree.io https://plausible.io https://api.github.com https://www.fda.gov https://www.efsa.europa.eu; base-uri 'self'; form-action 'self' https://formspree.io;">
-  <script src="_site-ux.js?v=0ac205b6" defer></script>
+  <script src="_site-ux.js?v=39b1ec09" defer></script>
 </head>
 <body>
 <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -1016,12 +1013,6 @@ h1,h2,h3,.article-title,.hub-title,.det-h1,.mag-lead h2,.mag-side h2,.mag-side h
     <input type="search" id="ix-hero-search" name="q" placeholder="Search supplements, research, conditions…" autocomplete="off" aria-label="Search supplements, research, conditions…">
     <div class="gs-ac" id="ix-ac" role="listbox" aria-label="Search suggestions"></div>
   </form>
-  <nav class="ix-paths" aria-label="Explore">
-    <a href="/browse.html">Browse</a>
-    <a href="/condition/">Conditions</a>
-    <a href="/compare/index.html">Compare</a>
-    <a href="#research" onclick="window._tabSwitchByUser=true">Research</a>
-  </nav>
 
   <!-- 2026-05-21 — The source logo row stays off the first screen. Yves confirmed that on 2026-10-27. Do not put the logos, "Sources we cite", or a line that points at those logos back in this hero. -->
 </section>
@@ -4314,12 +4305,24 @@ h1,h2,h3,.article-title,.hub-title,.det-h1,.mag-lead h2,.mag-side h2,.mag-side h
 <!-- SS_FOOTER_BEGIN -->
 <footer class="site-footer" role="contentinfo">
   <div class="site-footer-inner">
-    <a class="site-footer-brand-row" href="/">
-      <span class="site-footer-leaf" aria-hidden="true">
-        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 19C5 11 11 5 19 5C19 13 13 19 5 19Z"/></svg>
-      </span>
-      <span class="site-footer-brand">SupplementScore<span class="site-footer-brand-tld">.org</span></span>
-    </a>
+    <div class="site-footer-brand-col">
+      <a class="site-footer-brand-row" href="/">
+        <span class="site-footer-leaf" aria-hidden="true">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 19C5 11 11 5 19 5C19 13 13 19 5 19Z"/></svg>
+        </span>
+        <span class="site-footer-brand">SupplementScore<span class="site-footer-brand-tld">.org</span></span>
+      </a>
+      <div class="site-footer-contrib">
+        <div class="site-footer-contrib-eyebrow">Independent · No industry funding</div>
+        <div class="site-footer-contrib-title">Help build the database</div>
+        <div class="site-footer-contrib-desc">Clinicians, researchers, developers, help us improve this site.</div>
+        <form class="site-footer-contrib-form" onsubmit="return ssFooterContrib(event)" novalidate>
+          <input type="email" placeholder="your@email.com" aria-label="Your email address" required>
+          <button type="submit" aria-label="Send" title="Send"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
+          <div class="site-footer-contrib-success" role="status" aria-live="polite">✓ Thanks! We'll be in touch.</div>
+        </form>
+      </div>
+    </div>
     <nav class="site-footer-nav" aria-label="Footer">
       <div class="site-footer-col">
         <h2 class="site-footer-h">Explore</h2>
@@ -4332,25 +4335,11 @@ h1,h2,h3,.article-title,.hub-title,.det-h1,.mag-lead h2,.mag-side h2,.mag-side h
       <div class="site-footer-col">
         <h2 class="site-footer-h">About</h2>
         <a href="/about.html">About</a>
-        <a href="/evidence-guide.html">Evidence guide</a>
         <a href="/brands.html">Verified brands</a>
-        <a href="/transparency.html">Transparency</a>
-        <a href="/terms.html">Terms</a>
-        <a href="/privacy.html">Privacy</a>
         <a href="mailto:editorial@supplementscore.org">Contact</a>
       </div>
     </nav>
-    <div class="site-footer-contrib">
-      <div class="site-footer-contrib-eyebrow">Independent · No industry funding</div>
-      <div class="site-footer-contrib-title">Help build the database</div>
-      <div class="site-footer-contrib-desc">Clinicians, researchers, developers, help us improve this site.</div>
-      <form class="site-footer-contrib-form" onsubmit="return ssFooterContrib(event)" novalidate>
-        <input type="email" placeholder="your@email.com" aria-label="Your email address" required>
-        <button type="submit" aria-label="Send" title="Send"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
-        <div class="site-footer-contrib-success" role="status" aria-live="polite">✓ Thanks! We'll be in touch.</div>
-      </form>
-    </div>
-    <div class="site-footer-bottom">© 2026 SupplementScore · CC-BY 4.0 · No ads, sponsors, or affiliate links · Educational reference, not medical advice. Always consult a clinician before changing your supplement regimen.</div>
+    <div class="site-footer-bottom">© 2026 SupplementScore · CC-BY 4.0 · No ads, sponsors, or affiliate links · Educational reference, not medical advice. Always consult a clinician before changing your supplement regimen. <span class="site-footer-legal"><a href="/terms.html">Terms</a><span aria-hidden="true"> · </span><a href="/privacy.html">Privacy</a></span></div>
   </div>
 <script>
 /* Footer contributor form — small handler shared by every page that ships the

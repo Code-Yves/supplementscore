@@ -78,6 +78,7 @@ test('the trust label sits in one spot inside the 1024 column', async ({ page },
       const lr = shown ? el.getBoundingClientRect() : null;
       const brand = document.querySelector('.ss-wordmark');
       const br = brand ? brand.getBoundingClientRect() : null;
+      const overlap = !!(lr && br && !(lr.right < br.left || lr.left > br.right || lr.bottom < br.top || lr.top > br.bottom));
       const stats = document.querySelector('.beta-bar-stats');
       const sr = stats ? stats.getBoundingClientRect() : null;
       const bar = document.querySelector('.beta-bar');
@@ -102,6 +103,7 @@ test('the trust label sits in one spot inside the 1024 column', async ({ page },
         rowCy: row ? row.top + row.height / 2 : null,
         brandLeft: br ? br.left : columnLeft,
         afterBrand: lr && br ? lr.left - br.right : null,
+        overlap,
         statsGap: lr && sr ? sr.left - lr.right : null,
         inHeader: !!(el && el.closest('header, [role="banner"]')),
         inBar: !!(el && el.closest('.beta-bar')),
@@ -124,13 +126,18 @@ test('the trust label sits in one spot inside the 1024 column', async ({ page },
     expect(box.height, path).toBeGreaterThanOrEqual(31);
     expect(box.height, path).toBeLessThanOrEqual(33);
     // Homepage: the line stays in the strip, on the 1024px column.
-    // Inner pages: it sits on that same column, beside the wordmark or close.
+    // Inner pages: it stays on that column unless that spot would cover the wordmark.
     if (box.inTrustStrip) {
       expect(Math.abs(box.cy - box.betaCy), path + ' trust strip').toBeLessThanOrEqual(2);
       expect(Math.abs(box.columnLeft - box.left), path + ' column').toBeLessThanOrEqual(2);
     } else {
       expect(box.inPagebar, path).toBe(false);
-      expect(Math.abs(box.columnLeft - box.left), path + ' column').toBeLessThanOrEqual(3);
+      expect(box.overlap, path + ' covers the wordmark').toBe(false);
+      if (box.afterBrand !== null && box.afterBrand >= 12) {
+        expect(box.afterBrand, path + ' beside the wordmark').toBeGreaterThanOrEqual(12);
+      } else {
+        expect(Math.abs(box.columnLeft - box.left), path + ' column').toBeLessThanOrEqual(3);
+      }
     }
     if (box.statsGap !== null) expect(box.statsGap, path).toBeGreaterThanOrEqual(16);
   }
