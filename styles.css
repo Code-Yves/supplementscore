@@ -822,7 +822,6 @@ body.tab-research.hero-search-gone .beta-bar{justify-content:center;}
 header.ss-np-banner{display:none}
 @media(min-width:1024px){
   .beta-bar>.ss-np,
-  .ss-pagebar-inner>.ss-np,
   header.ss-np-banner>.ss-np{display:inline-flex}
   .beta-bar:has(>.ss-np){position:relative}
   .beta-bar>.ss-np{
@@ -838,12 +837,6 @@ header.ss-np-banner{display:none}
   html[data-pre-tab="research"] .beta-bar>.ss-np,
   body.tab-research .beta-bar>.ss-np{
     left:max(40px,calc((100% - 1024px) / 2 + 24px));
-  }
-  .ss-pagebar-inner>.ss-np{
-    position:absolute;
-    height:32px;
-    margin:0;
-    transform:none;
   }
   header.ss-np-banner{
     display:flex;
@@ -2631,7 +2624,7 @@ button:focus-visible{outline:2px solid var(--color-brand);outline-offset:2px}
   }
   .hub-close-fab:hover,.pg-close-fab:hover,.d-close-fab:hover,
   .reader-close-fab:hover,.bro-close-fab:hover,.cmp-close-fab:hover,
-  .ss-pagebar-x:hover,.rc-close:hover{transform:none !important}
+  .rc-close:hover{transform:none !important}
 }
 
 /* 2026-05-24 — Sfbar layout: all 4 buttons (Goal / Age & Sex / Symptom /
@@ -2909,9 +2902,7 @@ button:focus-visible{outline:2px solid var(--color-brand);outline-offset:2px}
   .site-footer{padding-bottom:calc(42px + 18px + 16px)}
 }
 .site-footer-inner{
-  max-width:1200px;margin:0 auto;
-  /* Direction B (2026-05-23) — centered-column layout. All children align to
-     a single vertical axis. */
+  max-width:1024px;margin:0 auto;
   text-align:center;
 }
 /* 2026-05-23 — .site-footer-grid rules retired (footer is now a centered
@@ -2922,7 +2913,11 @@ button:focus-visible{outline:2px solid var(--color-brand);outline-offset:2px}
 .site-footer-brand-row{
   display:inline-flex;align-items:center;gap:0;
   margin:0 auto;
+  min-height:44px;
+  text-decoration:none;
+  color:inherit;
 }
+.site-footer-brand-row:focus-visible{outline:2px solid #F8F4ED;outline-offset:3px}
 .site-footer-leaf{
   width:22px;height:22px;border-radius:6px;
   background:rgba(248,244,237,.16);
@@ -2946,57 +2941,45 @@ button:focus-visible{outline:2px solid var(--color-brand);outline-offset:2px}
 }
 .site-footer-meta{font-size:11px;color:rgba(248,244,237,.55);margin-top:16px}
 
-/* Inline link row — 9 links wrapped center-aligned, hairlines top + bottom.
-   Direction B; sits between tagline and contributor band. */
-.site-footer-links{
-  display:flex;flex-wrap:wrap;justify-content:center;
-  gap:16px 24px;
-  padding:20px 0;
-  /* border-top removed 2026-05-24 along with the .site-footer-tag tagline above */
+.site-footer-nav{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,220px));
+  justify-content:center;
+  gap:24px 48px;
+  padding:24px 0;
   border-bottom:0.5px solid rgba(248,244,237,.12);
-  margin:0 auto 28px;
-  max-width:920px;
+  margin:16px auto 28px;
+  max-width:560px;
+  text-align:left;
 }
+.site-footer-h{
+  font-size:12px;letter-spacing:.12em;text-transform:uppercase;
+  font-weight:700;margin:0 0 8px;color:#F8F4ED;
+}
+.site-footer-col{display:flex;flex-direction:column;gap:0}
+.site-footer-col a,
 .site-footer-links a{
   color:#F8F4ED;text-decoration:none;
-  font-size:11px;font-weight:600;
-  letter-spacing:.14em;text-transform:uppercase;
+  font-size:15px;font-weight:600;
+  letter-spacing:0;text-transform:none;
   line-height:1.3;
+  display:inline-flex;align-items:center;
+  min-height:44px;padding:8px 0;box-sizing:border-box;
   transition:color .12s;
 }
+.site-footer-col a:focus-visible,
+.site-footer-links a:focus-visible{outline:2px solid #F8F4ED;outline-offset:2px}
+.site-footer-col a:hover,
 .site-footer-links a:hover{color:#F8F4ED;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:600px){
+  .site-footer-nav{grid-template-columns:1fr 1fr;gap:16px 24px;padding:16px 0;margin-bottom:24px}
+}
 /* Beta badge inside a footer link (e.g. Profile (Beta)) — slightly smaller,
    lighter weight, no letter-spacing so it reads as parenthetical, not a label. */
 .site-footer-beta{
   font-size:9.5px;font-weight:500;letter-spacing:0;
   text-transform:none;margin-left:4px;
 }
-@media(max-width:600px){
-  .site-footer-links{gap:4px 8px;padding:16px 0;margin-bottom:24px}
-  /* Transparent padding enlarges each link's tap area (~34px tall);
-     reduced gap keeps the visual rhythm roughly unchanged. */
-  .site-footer-links a{padding:8px 8px;margin:-2px -4px}
-}
-/* Section headers were retired 2026-05-23 (footer now uses a header-less
-   3×3 link grid). Class kept here in case any legacy markup still references
-   it; if present, render it identically to a link so it reads consistently. */
-.site-footer-h{
-  font-size:11px;letter-spacing:.14em;text-transform:uppercase;
-  font-weight:600;margin-bottom:12px;color:rgba(248,244,237,.6);
-}
-.site-footer-col{display:flex;flex-direction:column;gap:12px}
-/* 2026-05-23 — Footer links now match the .site-footer-contrib-eyebrow
-   style verbatim (same font-size, letter-spacing, weight, and lifted-cream
-   opacity) so the eyebrow above the contributor band and the link grid
-   below it read as one consistent typographic family. */
-.site-footer-col a{
-  color:rgba(248,244,237,.55);text-decoration:none;
-  font-size:11px;font-weight:600;
-  letter-spacing:.14em;text-transform:uppercase;
-  line-height:1.3;
-  transition:color .12s;
-}
-.site-footer-col a:hover{color:#F8F4ED;text-decoration:underline;text-underline-offset:3px}
 .site-footer-bottom{
   /* Direction B (2026-05-23) — disclaimer at the bottom of the centered
      column. grid-column was retired with the .site-footer-grid block; the
@@ -4533,7 +4516,7 @@ main.sk-wrap .ar-faq > p{
     height:44px !important;min-height:44px !important;box-sizing:border-box;
   }
   .site-footer-contrib-form button{width:44px !important;min-width:44px !important}
-  .rc-close,.pg-close-fab,.reader-close-fab,.ss-pagebar-x,.hub-close-fab{
+  .rc-close,.pg-close-fab,.reader-close-fab,.hub-close-fab{
     width:44px !important;height:44px !important;
     min-width:44px !important;min-height:44px !important;
   }

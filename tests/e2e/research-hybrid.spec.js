@@ -45,16 +45,16 @@ async function viewState(page) {
       allcats: shown('#rh-allcats'),
       seeAll: shown('.rh-seeall'),
       loadMore: shown('#rh-more'),
-      edges: [left('.rh-index'), left('.rh-mast h1'), left('.rh-bar'), left(shown('#rh-sections') ? '.rh-sec-h' : '.rh-status')].filter((n) => n != null),
+      edges: [left('.rh-index'), left('.rh-mast .rh-title'), left('.rh-bar'), left(shown('#rh-sections') ? '.rh-sec-h' : '.rh-status')].filter((n) => n != null),
       maxWidth: css.maxWidth,
       marginLeft: css.marginLeft,
       marginRight: css.marginRight,
       inlineMargin: section.style.marginLeft,
       searchHeight: Math.round(box.getBoundingClientRect().height),
       searchExpanded: search.getAttribute('aria-expanded'),
-      h1: document.querySelector('.rh-mast h1').textContent.trim(),
-      h1Align: getComputedStyle(document.querySelector('.rh-mast h1')).textAlign,
-      h1Color: getComputedStyle(document.querySelector('.rh-mast h1')).color,
+      h1: document.querySelector('.rh-mast .rh-title').textContent.trim(),
+      h1Align: getComputedStyle(document.querySelector('.rh-mast .rh-title')).textAlign,
+      h1Color: getComputedStyle(document.querySelector('.rh-mast .rh-title')).color,
       kickerColor: getComputedStyle(document.querySelector('.rh-kicker')).color,
       indexText: document.querySelector('.rh-index').textContent.replace(/\s+/g, ' ').trim(),
       indexRadius: getComputedStyle(document.querySelector('.rh-index')).borderRadius,
@@ -141,7 +141,7 @@ test('research hybrid at 1280', async ({ page }, testInfo) => {
   expect(Math.max(...state.edges) - Math.min(...state.edges)).toBeLessThanOrEqual(1);
   const inset = await page.evaluate(() => {
     const section = document.querySelector('#research-view > .articles-section');
-    const h1 = document.querySelector('.rh-mast h1');
+    const h1 = document.querySelector('.rh-mast .rh-title');
     return Math.round(h1.getBoundingClientRect().left - section.getBoundingClientRect().left);
   });
   expect(inset).toBe(24);
@@ -193,7 +193,7 @@ test('research hybrid at 1280', async ({ page }, testInfo) => {
   expect(open.short).toEqual([]);
   expect(open.cols).toBe(3);
   await axeClean(page);
-  await page.evaluate(() => document.querySelector('.rh-mast h1').click());
+  await page.evaluate(() => document.querySelector('.rh-mast .rh-title').click());
   await page.waitForFunction(() => document.getElementById('rh-type-menu').hidden);
 
   await page.evaluate(() => document.querySelector('.rh-seeall[data-cat="safety"]').click());

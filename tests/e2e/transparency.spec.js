@@ -47,8 +47,8 @@ test('transparency page states both counts and the physician status', async ({ p
   expect(text).toContain('bringing physicians on board');
   expect(text.toLowerCase()).not.toContain('back-checked');
   expect(text.toLowerCase()).not.toContain('reviewed by');
-  await expect(page.locator('main a[href="/"]')).toHaveCount(2);
-  await expect(page.locator('a.ss-pagebar-x')).toHaveAttribute('href', '/');
+  await expect(page.locator('main a[href="/"]')).toHaveCount(3);
+  await expect(page.locator('a.ss-wordmark')).toHaveAttribute('href', '/');
   const rules = page.locator('details.made-rules');
   await expect(rules).toHaveCount(1);
   await expect(rules).not.toHaveAttribute('open');
@@ -108,7 +108,7 @@ test('the transparency link is in the footer, not the homepage body', async ({ p
   });
   expect(placement.outsideFooter, JSON.stringify(placement)).toBe(0);
   expect(placement.total).toBeGreaterThan(0);
-  expect(placement.footerText.join(' ')).toContain("How it's made");
+  expect(placement.footerText.join(' ')).toContain('Transparency');
   expect(placement.footerText.join(' ')).not.toContain('How SupplementScore is made');
 });
 
@@ -149,6 +149,7 @@ test('this page uses About’s heading size and the 8px spacing', async ({ page 
   expect(wrap.li).toBe('pretty');
   expect(wrap.note).toBe('pretty');
   const width = page.viewportSize().width;
-  // Phone gutters stay at 16px. page-chrome.css already sets that on the shared shell.
-  expect(type.pad).toBe(width > 768 ? '32px 24px 64px' : '16px 16px 64px');
+  // Phone gutters stay at 16px. Desktop keeps 72px so the close control
+  // does not sit on the heading.
+  expect(type.pad).toBe(width > 768 ? '72px 24px 64px' : '16px 16px 64px');
 });

@@ -311,19 +311,18 @@ function head(title, description, url) {
 `;
 }
 
-/* Same compact bar as the static info pages. The X returns to the
-   previous page, or to home when this tab has no history. */
-const pageBar = `<header class="ss-pagebar">
-  <div class="ss-pagebar-inner">
-    <a class="ss-pagebar-brand" href="/">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.5 3.75C4.5 3.75 4.5 3 6 3H18C19.5 3 19.5 3.75 19.5 3.75V13.5C19.5 18.75 15.75 21 12 21.75C8.25 21 4.5 18.75 4.5 13.5V3.75Z"/><rect x="7.1" y="12" width="2.6" height="5.25" rx=".94" fill="white"/><rect x="10.7" y="9" width="2.6" height="8.25" rx=".94" fill="white"/><rect x="14.25" y="6" width="2.6" height="11.25" rx=".94" fill="white"/></svg>
-      <span class="ss-pagebar-name">SupplementScore<span>.org</span></span>
-    </a>
-    <a class="ss-pagebar-x" href="/" aria-label="Close" onclick="if(document.referrer&&document.referrer.indexOf(location.origin)===0){var s=location.href;history.back();setTimeout(function(){if(location.href===s)location.href='/';},450);return false;}">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-    </a>
-  </div>
+/* Simple wordmark back to home. Brand pages already carry a breadcrumb. */
+const pageBar = `<!-- SS_MARK_BEGIN -->
+<header class="ss-mark">
+  <a class="ss-wordmark" href="/">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.5 3.75C4.5 3.75 4.5 3 6 3H18C19.5 3 19.5 3.75 19.5 3.75V13.5C19.5 18.75 15.75 21 12 21.75C8.25 21 4.5 18.75 4.5 13.5V3.75Z"/><rect x="7.1" y="12" width="2.6" height="5.25" rx=".94" fill="white"/><rect x="10.7" y="9" width="2.6" height="8.25" rx=".94" fill="white"/><rect x="14.25" y="6" width="2.6" height="11.25" rx=".94" fill="white"/></svg>
+    <span class="ss-wordmark-name">SupplementScore<span>.org</span></span>
+  </a>
 </header>
+<!-- SS_MARK_END -->
+<a href="/" class="pg-close-fab" aria-label="Close and return home">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+</a>
 `;
 
 const brandDir = path.join(ROOT, 'brand');

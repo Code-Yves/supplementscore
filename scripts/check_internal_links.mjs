@@ -8,7 +8,7 @@
      • supplement.html?slug=<slug>  -> via the shared two-tier resolver (slug.mjs)
      • legacy ../s/<slug>.html      -> resolver on <slug> (tombstone redirects to
                                         ?slug=<slug>; flagged as "rewrite me")
-     • /for/*.html                  -> always flagged (directory retired/deleted)
+     • /for/*.html                  -> must exist and must not be a redirect stub
      • a/ condition/ compare/ stack/ sx/ medication/ m/ links -> file on disk
 
    Usage:
@@ -103,10 +103,23 @@ for (const file of files) {
       continue;
     }
 
-    // 3. Retired /for/ directory
+    // 3. /for/ pages: flag only missing files or redirect stubs.
+    // Live guides such as /for/glp-1.html are still published.
     if (/(?:^|\/)for\/[a-z0-9-]+\.html$/i.test(noHash)) {
       stats.forLinks++;
-      breaks.push({ file: rel, href, kind: 'for-retired' });
+      let targetAbs;
+      if (noHash.startsWith('/')) targetAbs = path.join(REPO, noHash);
+      else targetAbs = path.resolve(path.dirname(file), noHash);
+      if (!fs.existsSync(targetAbs)) {
+        breaks.push({ file: rel, href, kind: 'for-missing' });
+      } else {
+        const target = fs.readFileSync(targetAbs, 'utf8').slice(0, 2500).toLowerCase();
+        if (target.includes('http-equiv="refresh"') || target.includes("http-equiv='refresh'")) {
+          breaks.push({ file: rel, href, kind: 'for-retired' });
+        } else {
+          stats.fileOK++;
+        }
+      }
       continue;
     }
 

@@ -447,7 +447,10 @@ header.ss-np-banner{display:none}
 .ix-hero h1{font-size:64px;font-weight:700;letter-spacing:-1.8px;line-height:1.04;margin:0 0 16px;max-width:22ch;color:var(--color-text-primary);text-align:left;text-wrap:pretty;text-wrap:balance}
 .ix-hero h1 .ix-hero-em{color:var(--t1c,#155A50)}
 .ix-hero p.lede{font-size:17px;color:var(--color-text-secondary);max-width:62ch;margin:0 0 24px;line-height:1.55;text-align:left;text-wrap:pretty;text-wrap:balance}
-.ix-search{max-width:none;width:100%;margin:0 0 32px;position:relative}
+.ix-search{max-width:none;width:100%;margin:0 0 16px;position:relative}
+.ix-paths{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 32px}
+.ix-paths a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border:1px solid #155A50;border-radius:999px;background:#f6f2ea;color:#155A50;font-size:15px;font-weight:650;text-decoration:none;box-sizing:border-box}
+.ix-paths a:hover,.ix-paths a:focus-visible{background:#155A50;color:#f6f2ea;outline:2px solid #155A50;outline-offset:2px}
 .ix-search input{width:100%;height:48px;padding:0 20px 0 44px;font-family:inherit;font-size:16px;background:var(--color-surface);border:1px solid var(--color-border-tertiary);color:var(--color-text-primary);border-radius:16px;box-sizing:border-box}
 .ix-search .ico{position:absolute;left:18px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:#57534e;z-index:2;pointer-events:none}
 .ix-hero-bg{display:none !important}
@@ -555,7 +558,7 @@ header.ss-np-banner{display:none}
 @keyframes ss-list-load{to{width:100%}}
 @media (prefers-reduced-motion: reduce){.ss-list-load-bar{animation:none !important;width:38%}}
 h1,h2,.lede,.det-tldr{text-wrap:pretty;text-wrap:balance}
-a.rc-close,a.pg-close-fab,a.ss-pagebar-x,a.reader-close-fab{touch-action:manipulation}
+a.rc-close,a.pg-close-fab,a.reader-close-fab{touch-action:manipulation}
 
 /* Homepage category bar. Four equal cells, in-flow menu.
    Base rules only: an ID selector outranks the older .sfbar classes. */
@@ -743,8 +746,8 @@ h1,h2,h3,.article-title,.hub-title,.det-h1,.mag-lead h2,.mag-side h2,.mag-side h
 #hero.mag a.mag-arrow{text-decoration:none;color:#155A50}
 
 </style>
-<link rel="preload" href="/styles.css?v=design3" as="style">
-<link rel="preload" href="index.css?v=design3" as="style">
+<link rel="preload" href="/styles.css?v=081b6c6e" as="style">
+<link rel="preload" href="index.css?v=b605d331" as="style">
 <script>
 /* Apply the full sheets as real stylesheets. Not media=print. */
 (function(){
@@ -754,14 +757,14 @@ h1,h2,h3,.article-title,.hub-title,.det-h1,.mag-lead h2,.mag-side h2,.mag-side h
     link.href=href;
     document.head.appendChild(link);
   }
-  load('/styles.css?v=design3');
-  load('index.css?v=design3');
+  load('/styles.css?v=081b6c6e');
+  load('index.css?v=b605d331');
   load('research-hybrid.css');
 })();
 </script>
 <noscript>
-<link rel="stylesheet" href="/styles.css?v=design3">
-<link rel="stylesheet" href="index.css?v=design3">
+<link rel="stylesheet" href="/styles.css?v=081b6c6e">
+<link rel="stylesheet" href="index.css?v=b605d331">
 <link rel="stylesheet" href="research-hybrid.css">
 </noscript>
   <!-- Analytics: uncomment one line below to enable Plausible (privacy-friendly, no cookies, GDPR-clean).
@@ -774,111 +777,9 @@ h1,h2,h3,.article-title,.hub-title,.det-h1,.mag-lead h2,.mag-side h2,.mag-side h
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://unpkg.com https://plausible.io; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https:; connect-src 'self' https://formspree.io https://plausible.io https://api.github.com https://www.fda.gov https://www.efsa.europa.eu; base-uri 'self'; form-action 'self' https://formspree.io;">
-  <script src="_site-ux.js?v=design3" defer></script>
-<link rel="stylesheet" href="/page-chrome.css?v=nav1">
+  <script src="_site-ux.js?v=0ac205b6" defer></script>
 </head>
-<body class="ss-home">
-<!-- SS_PAGEBAR_BEGIN -->
-<header class="ss-pagebar">
-  <div class="ss-pagebar-inner">
-    <a class="ss-pagebar-brand" href="/">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.5 3.75C4.5 3.75 4.5 3 6 3H18C19.5 3 19.5 3.75 19.5 3.75V13.5C19.5 18.75 15.75 21 12 21.75C8.25 21 4.5 18.75 4.5 13.5V3.75Z"/><rect x="7.1" y="12" width="2.6" height="5.25" rx=".94" fill="white"/><rect x="10.7" y="9" width="2.6" height="8.25" rx=".94" fill="white"/><rect x="14.25" y="6" width="2.6" height="11.25" rx=".94" fill="white"/></svg>
-      <span class="ss-pagebar-name">SupplementScore<span>.org</span></span>
-    </a>
-    <nav class="ss-pagebar-nav" id="ss-pagebar-nav" aria-label="Primary">
-      <a href="/browse.html">Browse</a>
-      <a href="/condition/">Conditions</a>
-      <a href="/compare/index.html">Compare</a>
-      <a href="/#research" onclick="window._tabSwitchByUser=true">Research</a>
-      <a href="/about.html">About</a>
-    </nav>
-    <button type="button" class="ss-pagebar-search-btn" aria-expanded="false" aria-controls="ss-pagebar-searchrow" aria-label="Open search">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg>
-    </button>
-    <form class="ss-pagebar-search" id="ss-pagebar-searchrow" role="search" aria-label="Site search" action="/search.html" method="get">
-      <input type="search" name="q" placeholder="Search" aria-label="Site search" autocomplete="off" enterkeyhint="search">
-    </form>
-    <button type="button" class="ss-pagebar-menu" aria-expanded="false" aria-controls="ss-pagebar-nav" aria-label="Menu">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
-    </button>
-  </div>
-</header>
-<script>
-(function () {
-  var btn = document.querySelector('.ss-pagebar-menu');
-  var nav = document.getElementById('ss-pagebar-nav');
-  var searchBtn = document.querySelector('.ss-pagebar-search-btn');
-  var searchForm = document.getElementById('ss-pagebar-searchrow');
-  var searchInput = searchForm ? searchForm.querySelector('input[name="q"]') : null;
-  function setOpen(open) {
-    if (!btn || !nav) return;
-    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    btn.setAttribute('aria-label', open ? 'Close menu' : 'Menu');
-    nav.classList.toggle('is-open', open);
-  }
-  function setSearch(open) {
-    if (!searchBtn || !searchForm) return;
-    searchBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    searchForm.classList.toggle('is-open', open);
-    if (open && searchInput) searchInput.focus();
-    var bar = document.querySelector('header.ss-pagebar');
-    if (bar) {
-      var h = Math.round(bar.getBoundingClientRect().height);
-      document.documentElement.style.setProperty('--ss-bar-h', h + 'px');
-    }
-  }
-  if (btn && nav) {
-    btn.addEventListener('click', function () {
-      setSearch(false);
-      setOpen(btn.getAttribute('aria-expanded') !== 'true');
-    });
-  }
-  if (searchBtn) {
-    searchBtn.addEventListener('click', function () {
-      setOpen(false);
-      setSearch(searchBtn.getAttribute('aria-expanded') !== 'true');
-    });
-  }
-  if (searchInput) {
-    searchInput.addEventListener('keydown', function (ev) {
-      if (ev.key !== 'Escape') return;
-      ev.preventDefault();
-      ev.stopPropagation();
-      searchInput.value = '';
-      searchInput.blur();
-      setSearch(false);
-    });
-  }
-  document.addEventListener('keydown', function (ev) {
-    if (ev.key !== 'Escape' || ev.defaultPrevented) return;
-    if (searchForm && searchForm.classList.contains('is-open')) setSearch(false);
-    else setOpen(false);
-  });
-  if (!nav) return;
-  function norm(p) {
-    p = p || '/';
-    p = p.replace(/\/index\.html$/, '');
-    if (p.length > 1 && p.charAt(p.length - 1) === '/') p = p.slice(0, -1);
-    return p;
-  }
-  var here = norm(location.pathname);
-  var links = nav.querySelectorAll('a');
-  for (var i = 0; i < links.length; i++) {
-    var a = links[i];
-    var href = a.getAttribute('href') || '';
-    if (href.indexOf('#research') !== -1 && (here === '/a' || here.indexOf('/a/') === 0 || location.hash === '#research')) {
-      a.setAttribute('aria-current', 'page');
-      continue;
-    }
-    var probe = document.createElement('a');
-    probe.href = href;
-    var dest = norm(probe.pathname);
-    if (!dest || dest === '/') continue;
-    if (here === dest || here.indexOf(dest + '/') === 0) a.setAttribute('aria-current', 'page');
-  }
-})();
-</script>
-<!-- SS_PAGEBAR_END -->
+<body>
 <a href="#main-content" class="skip-link">Skip to main content</a>
 <noscript><div class="noscript-msg" role="alert">This site requires JavaScript to display supplement data and interactive features. Please enable JavaScript in your browser settings.</div></noscript>
 <!-- 2026-05-21 — Beta-bar content replaced with the trust-stats row
@@ -942,7 +843,7 @@ h1,h2,h3,.article-title,.hub-title,.det-h1,.mag-lead h2,.mag-side h2,.mag-side h
 })();
 </script>
 <!-- 2026-05-21 — Top nav row hidden. Green status banner above stays; Index/Research/Profile tabs are no longer surfaced. The Research and Profile views are still reachable via the footer (Site column → "Research & Articles" and "Custom Profile"). Markup is kept in the DOM with display:none so the existing URL-hash routing (#research, #profile, #supplements) and the pre-paint tab-restore script at the top of the file continue to work without modification. -->
-<nav class="site-nav" aria-label="Primary" style="display:none">
+<nav class="site-nav" aria-label="Homepage views" aria-hidden="true" style="display:none">
   <div class="site-nav-inner">
     <div class="site-nav-tabs">
       <a class="site-nav-tab active" id="tab-supplements" href="#supplements" style="text-decoration:none" onclick="window._tabSwitchByUser=true">Index</a>
@@ -1115,6 +1016,12 @@ h1,h2,h3,.article-title,.hub-title,.det-h1,.mag-lead h2,.mag-side h2,.mag-side h
     <input type="search" id="ix-hero-search" name="q" placeholder="Search supplements, research, conditions…" autocomplete="off" aria-label="Search supplements, research, conditions…">
     <div class="gs-ac" id="ix-ac" role="listbox" aria-label="Search suggestions"></div>
   </form>
+  <nav class="ix-paths" aria-label="Explore">
+    <a href="/browse.html">Browse</a>
+    <a href="/condition/">Conditions</a>
+    <a href="/compare/index.html">Compare</a>
+    <a href="#research" onclick="window._tabSwitchByUser=true">Research</a>
+  </nav>
 
   <!-- 2026-05-21 — The source logo row stays off the first screen. Yves confirmed that on 2026-10-27. Do not put the logos, "Sources we cite", or a line that points at those logos back in this hero. -->
 </section>
@@ -1828,7 +1735,7 @@ h1,h2,h3,.article-title,.hub-title,.det-h1,.mag-lead h2,.mag-side h2,.mag-side h
       <a href="#supplements" class="rs-back rh-index" onclick="window._tabSwitchByUser=true">← Index</a>
       <header class="rh-mast">
         <p class="rh-kicker">Research &amp; Insights</p>
-        <h1 tabindex="-1">What the trials actually show.</h1>
+        <h2 class="rh-title" tabindex="-1">What the trials actually show.</h2>
         <p class="rh-lede">Evidence-based reviews, safety alerts, and deep dives into supplement science. Every article is checked against the peer-reviewed literature — no sponsors, no affiliate links, no hype.</p>
       </header>
       <div class="rh-bar" id="rh-bar">
@@ -4405,32 +4312,33 @@ h1,h2,h3,.article-title,.hub-title,.det-h1,.mag-lead h2,.mag-side h2,.mag-side h
 </main>
 
 <!-- SS_FOOTER_BEGIN -->
-<!-- 2026-05-23 — Footer rewritten in centered-column layout (Direction B from
-     the mockup review). Single vertical axis: brand → tagline → inline link
-     row (hairlines top/bottom) → centered contributor CTA → legal at bottom.
-     The previous brand+3-column grid is gone; .site-footer-grid and
-     .site-footer-col classes are no longer emitted. Old CSS rules for those
-     remain in place harmlessly (no markup references them). -->
 <footer class="site-footer" role="contentinfo">
   <div class="site-footer-inner">
-    <div class="site-footer-brand-row">
+    <a class="site-footer-brand-row" href="/">
       <span class="site-footer-leaf" aria-hidden="true">
         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 19C5 11 11 5 19 5C19 13 13 19 5 19Z"/></svg>
       </span>
       <span class="site-footer-brand">SupplementScore<span class="site-footer-brand-tld">.org</span></span>
-    </div>
-    <nav class="site-footer-links" aria-label="Footer navigation">
-      <a href="/">Home</a>
-      <a href="/browse.html">Browse</a>
-      <a href="/brands.html">Verified brands</a>
-      <a href="/hub/">Topics</a>
-      <a href="/condition/">Conditions</a>
-      <a href="/compare/index.html">Compare</a>
-      <a href="/#research" onclick="window._tabSwitchByUser=true">Research</a>
-      <a href="/evidence-guide.html">Evidence guide</a>
-      <a href="/#profile" onclick="window._tabSwitchByUser=true">Profile <span class="site-footer-beta" aria-label="Beta">(Beta)</span></a>
-      <a href="/about.html">About</a>
-      <a href="/transparency.html">How it's made</a>
+    </a>
+    <nav class="site-footer-nav" aria-label="Footer">
+      <div class="site-footer-col">
+        <h2 class="site-footer-h">Explore</h2>
+        <a href="/browse.html">Browse</a>
+        <a href="/condition/">Conditions</a>
+        <a href="/compare/index.html">Compare</a>
+        <a href="/#research" onclick="window._tabSwitchByUser=true">Research</a>
+        <a href="/search.html">Search</a>
+      </div>
+      <div class="site-footer-col">
+        <h2 class="site-footer-h">About</h2>
+        <a href="/about.html">About</a>
+        <a href="/evidence-guide.html">Evidence guide</a>
+        <a href="/brands.html">Verified brands</a>
+        <a href="/transparency.html">Transparency</a>
+        <a href="/terms.html">Terms</a>
+        <a href="/privacy.html">Privacy</a>
+        <a href="mailto:editorial@supplementscore.org">Contact</a>
+      </div>
     </nav>
     <div class="site-footer-contrib">
       <div class="site-footer-contrib-eyebrow">Independent · No industry funding</div>
@@ -4442,7 +4350,7 @@ h1,h2,h3,.article-title,.hub-title,.det-h1,.mag-lead h2,.mag-side h2,.mag-side h
         <div class="site-footer-contrib-success" role="status" aria-live="polite">✓ Thanks! We'll be in touch.</div>
       </form>
     </div>
-    <div class="site-footer-bottom">© 2026 SupplementScore · CC-BY 4.0 · <a href="/about.html#transparency">No ads, sponsors, or affiliate links</a> · <a href="/terms.html">Terms</a> · <a href="/privacy.html">Privacy</a> · <a href="mailto:editorial@supplementscore.org">editorial@supplementscore.org</a> · Educational reference, not medical advice. Always consult a clinician before changing your supplement regimen.</div>
+    <div class="site-footer-bottom">© 2026 SupplementScore · CC-BY 4.0 · No ads, sponsors, or affiliate links · Educational reference, not medical advice. Always consult a clinician before changing your supplement regimen.</div>
   </div>
 <script>
 /* Footer contributor form — small handler shared by every page that ships the
@@ -4553,20 +4461,20 @@ window.ssFooterContrib = window.ssFooterContrib || function(e){
 <script>
 (function(){
   var urls = [
-    'home-decor.js?v=4cc4ab9c',
-    'data.js?v=73269c9a',
-    'pairings-data.js?v=3d504fe3',
+    'home-decor.js?v=a00d425c',
+    'data.js?v=e7cde9c8',
+    'pairings-data.js?v=804d5a6b',
     'research-cats.js',
-    'app.js?v=design3',
-    'pdf-export.js?v=9fa240f5',
+    'app.js?v=2f2f964b',
+    'pdf-export.js?v=d8c6c97c',
     'a/manifest.js?v=0324b59d',
-    'search-index.js?v=f025ae57',
-    'index.js?v=design3',
+    'search-index.js?v=7a5db467',
+    'index.js?v=b393ff41',
     'research-hybrid.js',
     'nav-search.js?v=64e43b51',
     '_research-modal.js?v=c92ae724',
     'modal-stack.js?v=ba2acf0e',
-    'supplement-modal.js?v=bef4bd25'
+    'supplement-modal.js?v=907397b6'
   ];
   function start(){
     urls.forEach(function(u){

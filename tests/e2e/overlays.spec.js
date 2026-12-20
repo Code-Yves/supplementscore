@@ -96,7 +96,7 @@ for (const hash of TABS) {
     const frame = await openAboutInModal(page);
     await switchTab(frame, hash);
     await expect.poll(() => page.frameLocator('iframe.ssm-frame').locator('.ab-jump a[aria-current="true"]').getAttribute('href')).toBe(hash);
-    await frame.locator('a.ss-pagebar-x').evaluate((el) => el.click());
+    await frame.locator('a.pg-close-fab').evaluate((el) => el.click());
     await expect.poll(async () => (await modalState(page)).heading, { timeout: 8000 }).toMatch(/theanine/i);
     const state = await modalState(page);
     expect(state.open, 'supplement card stays open').toBe(true);
@@ -141,14 +141,14 @@ test('standalone about × and Esc leave from any tab', async ({ page }) => {
   await page.locator('.ab-jump a[href="#methodology"]').evaluate((el) => el.click());
   await page.locator('.ab-jump a[href="#transparency"]').evaluate((el) => el.click());
   expect(new URL(page.url()).hash).toBe('#transparency');
-  await page.locator('a.ss-pagebar-x').evaluate((el) => el.click());
+  await page.locator('a.pg-close-fab').evaluate((el) => el.click());
   await page.waitForURL((url) => url.pathname === '/');
   expect(new URL(page.url()).hash).not.toMatch(/methodology|transparency|about/);
 
   await page.locator('footer a[href="/about.html"]').first().evaluate((el) => el.click());
   await page.waitForURL(/\/about\.html$/);
   await page.locator('.ab-jump a[href="#methodology"]').evaluate((el) => el.click());
-  await page.locator('a.ss-pagebar-x').focus();
+  await page.locator('a.pg-close-fab').focus();
   await page.keyboard.press('Escape');
   await page.waitForURL((url) => url.pathname === '/');
 });
@@ -197,21 +197,21 @@ test('refresh keeps a supplement deep link and an about hash', async ({ page }) 
 
 test('close controls share one round ×', async ({ page }) => {
   await goto(page, '/about.html');
-  const about = await roundClose(page, 'a.ss-pagebar-x');
+  const about = await roundClose(page, 'a.pg-close-fab');
   expect(about.w, 'about width').toBeGreaterThanOrEqual(44);
   expect(about.h, 'about height').toBeGreaterThanOrEqual(44);
-  expect(about.radius, 'about square').toBeLessThan(4);
+  expect(about.radius, 'about round').toBeGreaterThanOrEqual(22);
 
   await goto(page, '/a/berberine-is-it-really-nature-s-ozempic.html');
   await page.waitForSelector('a.rc-close svg');
   expectRound(await roundClose(page, 'a.rc-close'), 'article');
 
   await goto(page, '/supplement/l-theanine.html');
-  await page.waitForSelector('header.ss-pagebar a.ss-pagebar-x');
-  const supplement = await roundClose(page, 'header.ss-pagebar a.ss-pagebar-x');
+  await page.waitForSelector('a.pg-close-fab');
+  const supplement = await roundClose(page, 'a.pg-close-fab');
   expect(supplement.w, 'supplement width').toBeGreaterThanOrEqual(44);
   expect(supplement.h, 'supplement height').toBeGreaterThanOrEqual(44);
-  expect(supplement.radius, 'supplement square').toBeLessThan(4);
+  expect(supplement.radius, 'supplement round').toBeGreaterThanOrEqual(22);
 
   await goto(page, '/');
   await page.locator('#sources-modal').evaluate((el) => el.classList.add('open'));
@@ -304,19 +304,17 @@ test('phone close controls are 44px and share one corner', async ({ page }, test
       return { top: r.top, bottom: r.bottom, w: r.width, h: r.height, shown: s.display !== 'none' && r.width > 2 };
     }
     return {
-      bar: box('header.ss-pagebar'),
-      barX: box('header.ss-pagebar a.ss-pagebar-x'),
       close: box('a.rc-close.ss-x'),
     };
   });
-  expect(article.barX.shown, 'bar close hidden when the article has its own').toBe(false);
   expect(article.close.w).toBeGreaterThanOrEqual(44);
   expect(article.close.w).toBeLessThan(44.01);
   expect(article.close.h).toBeGreaterThanOrEqual(44);
   expect(article.close.h).toBeLessThan(44.01);
-  expect(article.close.top).toBeGreaterThanOrEqual(article.bar.bottom - 1);
+  expect(article.close.top).toBeGreaterThanOrEqual(7.5);
+  expect(article.close.top).toBeLessThanOrEqual(8.5);
   await goto(page, '/supplement/l-theanine.html');
-  await expectDisc(page, 'header.ss-pagebar a.ss-pagebar-x', 'supplement');
+  await expectDisc(page, 'a.pg-close-fab', 'supplement');
   await openSupplement(page);
   await page.waitForSelector('.ssm-x.ss-x');
   const modal = await cornerBox(page, '.ssm-x');
@@ -380,19 +378,8 @@ test('desktop close controls sit 16px inside the panel they close', async ({ pag
   test.skip(testInfo.project.name !== 'desktop', 'desktop panel corner');
   await goto(page, '/about.html');
   await page.waitForSelector('main.ab-wrap');
-  await page.waitForSelector('a.ss-pagebar-x');
-  const about = await page.evaluate(() => {
-    const close = document.querySelector('a.ss-pagebar-x').getBoundingClientRect();
-    const col = document.querySelector('main.ab-wrap').getBoundingClientRect();
-    const bar = document.querySelector('header.ss-pagebar').getBoundingClientRect();
-    return {
-      w: close.width,
-      h: close.height,
-      topGap: close.top - bar.top,
-      rightGap: col.right - close.right,
-    };
-  });
-  expectPanelCorner(about, '/about.html column');
+  await page.waitForSelector('a.pg-close-fab');
+  expectPanelCorner(await panelCorner(page, 'a.pg-close-fab.ss-x', 'main.ab-wrap'), '/about.html column');
   const targets = [
     ['/supplement/l-theanine.html', 'a.pg-close-fab.ss-x', 'main.det-wrap'],
     ['/a/berberine-is-it-really-nature-s-ozempic.html', 'a.rc-close.ss-x', '.ar-column'],
@@ -416,13 +403,13 @@ test('desktop close controls sit 16px inside the panel they close', async ({ pag
 
 test('supplement close is inside a landmark and the open card does not repeat one', async ({ page }) => {
   await goto(page, '/supplement/l-theanine.html');
-  await page.waitForSelector('header.ss-pagebar a.ss-pagebar-x');
+  await page.waitForSelector('a.pg-close-fab');
   const landmark = await page.evaluate(() => {
-    const close = document.querySelector('header.ss-pagebar a.ss-pagebar-x');
-    const header = close && close.closest('header');
-    return header ? header.tagName : '';
+    const close = document.querySelector('a.pg-close-fab');
+    const nav = close && close.closest('nav');
+    return nav ? nav.tagName : '';
   });
-  expect(landmark).toBe('HEADER');
+  expect(landmark).toBe('NAV');
 
   await openSupplement(page);
   const frame = await page.frameLocator('iframe.ssm-frame').locator('body').evaluate(() => {
