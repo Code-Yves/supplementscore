@@ -1,12 +1,13 @@
 /* Browse page search.
    Same pill as the homepage. Typing filters the list against the full
-   supplement database (data.js), not only the 200 names in the HTML.
+   supplement database (data.js). The HTML already lists every supplement.
    The dropdown is the homepage suggestion list: supplements and conditions.
    Enter with nothing highlighted submits the form to /search.html. */
 (function () {
   'use strict';
 
   var list = document.getElementById('bro-list');
+  var searching = false;
   var input = document.getElementById('bro-search');
   var ac = document.getElementById('bro-ac');
   var status = document.getElementById('bro-status');
@@ -45,6 +46,7 @@
   function restore() {
     list.innerHTML = original;
     list.hidden = false;
+    searching = false;
     status.textContent = '';
     status.className = 'bro-status';
     hideAc();
@@ -92,11 +94,12 @@
       return;
     }
     list.hidden = false;
+    searching = true;
     status.className = 'bro-status';
     status.textContent = supps.length + (supps.length === 1 ? ' match' : ' matches') + (n ? ' in ' + n + ' supplements' : '');
-    list.innerHTML = supps.map(function (s) {
+    list.innerHTML = '<ul class="bro-list">' + supps.map(function (s) {
       return '<li><a href="' + esc(window.SS.urlFor('supplement', s.slug)) + '">' + esc(s.name) + '</a></li>';
-    }).join('');
+    }).join('') + '</ul>';
   }
 
   var timer;

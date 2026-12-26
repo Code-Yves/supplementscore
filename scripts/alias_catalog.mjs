@@ -92,19 +92,42 @@ function aliasNamesInCatalog() {
   return { json, aliases, unknown };
 }
 
-function topBrowse(limit = 200) {
+function allBrowse() {
   return S
     .map((s) => ({ name: s.n, score: calcScore(s), href: pageFor(s.n) }))
-    .sort((a, b) => b.score - a.score || a.name.localeCompare(b.name))
-    .slice(0, limit);
+    .sort((a, b) => a.name.localeCompare(b.name));
+}
+
+function letterOf(name) {
+  const ch = String(name || '').charAt(0).toUpperCase();
+  return /[A-Z]/.test(ch) ? ch : '#';
+}
+
+function groupedBrowseHtml(items) {
+  const groups = new Map();
+  for (const item of items) {
+    const letter = letterOf(item.name);
+    if (!groups.has(letter)) groups.set(letter, []);
+    groups.get(letter).push(item);
+  }
+  const letters = [...groups.keys()].sort((a, b) => (a === '#' ? -1 : b === '#' ? 1 : a.localeCompare(b)));
+  return `<div id="bro-list">\n${letters.map((letter) => {
+    const list = groups.get(letter).map((item) => `      <li><a href="${item.href}">${escText(item.name)}</a></li>`).join('\n');
+    return `    <section class="bro-group">\n      <h2 class="bro-letter">${letter}</h2>\n      <ul class="bro-list">\n${list}\n      </ul>\n    </section>`;
+  }).join('\n')}\n  </div>`;
 }
 
 function writeBrowse(items) {
   const file = path.join(REPO, 'browse.html');
   let html = fs.readFileSync(file, 'utf8');
-  const list = items.map((item) => `    <li><a href="${item.href}">${escText(item.name)}</a></li>`).join('\n');
-  if (!/<ul class="bro-list" id="bro-list">[\s\S]*?<\/ul>/.test(html)) throw new Error('browse list was not found');
-  html = html.replace(/<ul class="bro-list" id="bro-list">[\s\S]*?<\/ul>/, `<ul class="bro-list" id="bro-list">\n${list}\n  </ul>`);
+  const grouped = groupedBrowseHtml(items);
+  if (/<div id="bro-list">[\s\S]*?<\/div>\s*<p class="bro-foot">/.test(html)) {
+    html = html.replace(/<div id="bro-list">[\s\S]*?<\/div>\s*<p class="bro-foot">/, `${grouped}\n\n  <p class="bro-foot">`);
+  } else if (/<ul class="bro-list" id="bro-list">[\s\S]*?<\/ul>/.test(html)) {
+    html = html.replace(/<ul class="bro-list" id="bro-list">[\s\S]*?<\/ul>/, grouped);
+  } else {
+    throw new Error('browse list was not found');
+  }
   const elements = items.map((item, i) => `    {
       "@type": "ListItem",
       "position": ${i + 1},
@@ -302,9 +325,9 @@ function check() {
 
   const browse = fs.readFileSync(path.join(REPO, 'browse.html'), 'utf8');
   const items = [...browse.matchAll(/<li><a href="([^"]+)">([^<]+)<\/a><\/li>/g)].map((m) => ({ href: m[1], name: decodeName(m[2]) }));
-  if (items.length !== 200) errors.push(`browse lists ${items.length} supplements, expected 200`);
+  if (items.length !== S.length) errors.push(`browse lists ${items.length} supplements, expected ${S.length}`);
   const hrefs = new Set();
-  const ranked = topBrowse(200);
+  const ranked = allBrowse();
   items.forEach((item, i) => {
     if (hrefs.has(item.href)) errors.push(`browse lists ${item.href} more than once`);
     hrefs.add(item.href);
@@ -312,9 +335,15 @@ function check() {
     if (canon !== item.name) errors.push(`browse lists alias ${item.name}`);
     if (item.href !== pageFor(item.name)) errors.push(`browse ${item.name} points at ${item.href}`);
     if (ranked[i] && (ranked[i].name !== item.name || ranked[i].href !== item.href)) {
-      errors.push(`browse position ${i + 1} is ${item.name}, ranked list has ${ranked[i].name}`);
+      errors.push(`browse position ${i + 1} is ${item.name}, alphabetical list has ${ranked[i].name}`);
     }
   });
+  if (!browse.includes('class="bro-close-fab"') || !/<header[\s\S]*class="bro-close-fab"[\s\S]*<\/header>/.test(browse)) {
+    errors.push('browse close control is not inside the header landmark');
+  }
+  if (!/class="bro-close-fab"[^>]*aria-label="[^"]+"/.test(browse) && !/aria-label="[^"]+"[^>]*class="bro-close-fab"/.test(browse)) {
+    errors.push('browse close control is missing an aria-label');
+  }
   const stub = [...hrefs].filter((href) => {
     const file = path.join(REPO, href);
     return fs.existsSync(file) && fs.readFileSync(file, 'utf8').slice(0, 800).includes('http-equiv="refresh"');
@@ -340,7 +369,7 @@ function main() {
       throw new Error(`expected 46 alias catalog rows, found ${aliases.length}`);
     }
     if (aliases.length) writeCatalog(json, aliases);
-    writeBrowse(topBrowse(200));
+    writeBrowse(allBrowse());
     writeLists();
     console.log(`Removed ${aliases.length} alias catalog rows and rebuilt the browse list.`);
   }
@@ -349,7 +378,7 @@ function main() {
     console.error(errors.slice(0, 40).join('\n'));
     process.exit(1);
   }
-  console.log(`PASS catalog=${S.length} browse=200`);
+  console.log(`PASS catalog=${S.length} browse=${S.length}`);
 }
 
 main();

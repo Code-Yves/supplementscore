@@ -5,14 +5,14 @@ test.beforeEach(async ({ page }) => {
   await install(page);
 });
 
-test('browse lists 200 different supplement pages', async ({ page }) => {
+test('browse lists every supplement page', async ({ page }) => {
   await goto(page, '/browse.html');
   const links = await page.locator('#bro-list a').evaluateAll((anchors) => anchors.map((a) => ({
     href: a.getAttribute('href'),
     name: a.textContent.trim(),
   })));
-  expect(links).toHaveLength(200);
-  expect(new Set(links.map((link) => link.href)).size).toBe(200);
+  expect(links).toHaveLength(734);
+  expect(new Set(links.map((link) => link.href)).size).toBe(734);
   const hrefs = links.map((link) => link.href);
   const names = links.map((link) => link.name);
   expect(hrefs).not.toContain('/supplement/magnesium-bisglycinate.html');

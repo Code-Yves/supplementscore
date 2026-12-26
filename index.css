@@ -602,7 +602,8 @@
   font-size: 14px; font-weight: 700; color: var(--color-text-primary);
   letter-spacing: -.01em;
 }
-.src-modal-sub{
+.src-modal-sub,
+.src-modal-note{
   font-size: 12px; color: var(--color-text-tertiary); margin-top:2px;
   text-wrap:balance;
 }

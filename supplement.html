@@ -9,12 +9,12 @@
 <style>html{color-scheme:light}</style>
 <title>Supplement detail — SupplementScore</title>
 <meta name="description" content="Supplement detail: tier, sub-scores, dose, related conditions, drug interactions, and articles.">
-<!-- No static robots/canonical. Google skips JS when original HTML has
-     noindex, so a shell-wide noindex excluded every sitemap
-     /supplement.html?slug= URL (GSC "Excluded by noindex", 2026-09-16).
-     Bare /supplement.html stays crawlable and is noindex plus a redirect to
-     /browse.html. Do not Disallow it: Google cannot see noindex through
-     robots.txt ("Indexed, though blocked by robots.txt"). -->
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://supplementscore.org/browse.html">
+<!-- Bare /supplement.html is a noindex shell and points crawlers at Browse.
+     Prerendered /supplement/<slug>.html pages keep their own canonical and
+     stay indexable. Query URLs redirect to those pages. Do not Disallow
+     this shell: Google cannot see noindex through robots.txt. -->
 <link rel="icon" type="image/svg+xml" href="/icons/favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
 <link rel="stylesheet" href="/critical.css?v=287cfafd">
