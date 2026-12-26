@@ -4405,7 +4405,7 @@ _rebuildArticleSupps();
 // Prune ARTICLE_MAP entries that have neither an inline article node nor a
 // standalone /a/ page in __ART_MANIFEST. The homepage no longer parses every
 // article stub, so an empty DOM set must not wipe the map.
-(function _pruneArticleMap(){if(typeof document==='undefined')return;const prune=()=>{const valid=new Set();document.querySelectorAll('[id^="article-"]').forEach(el=>{const id=parseInt(el.id.replace('article-',''));if(!isNaN(id))valid.add(id);});try{const mf=window.__ART_MANIFEST||{};Object.keys(mf).forEach(function(k){const id=parseInt(k,10);if(!isNaN(id))valid.add(id);});}catch(_){}if(!valid.size)return;let pruned=0;Object.keys(ARTICLE_MAP).forEach(name=>{const before=ARTICLE_MAP[name].length;ARTICLE_MAP[name]=ARTICLE_MAP[name].filter(a=>valid.has(a.id));pruned+=(before-ARTICLE_MAP[name].length);if(!ARTICLE_MAP[name].length)delete ARTICLE_MAP[name];});if(pruned)_rebuildArticleSupps();try{_allArtsCache=null;}catch(e){}};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',prune);else prune();})();
+(function _pruneArticleMap(){if(typeof document==='undefined')return;const prune=()=>{if(typeof ARTICLE_MAP==='undefined')return;const valid=new Set();document.querySelectorAll('[id^="article-"]').forEach(el=>{const id=parseInt(el.id.replace('article-',''));if(!isNaN(id))valid.add(id);});try{const mf=window.__ART_MANIFEST||{};Object.keys(mf).forEach(function(k){const id=parseInt(k,10);if(!isNaN(id))valid.add(id);});}catch(_){}if(!valid.size)return;let pruned=0;Object.keys(ARTICLE_MAP).forEach(name=>{const before=ARTICLE_MAP[name].length;ARTICLE_MAP[name]=ARTICLE_MAP[name].filter(a=>valid.has(a.id));pruned+=(before-ARTICLE_MAP[name].length);if(!ARTICLE_MAP[name].length)delete ARTICLE_MAP[name];});if(pruned)_rebuildArticleSupps();try{_allArtsCache=null;}catch(e){}};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',prune);else prune();})();
 function suppCardForArticle(name){const s=_suppByName.get(name);if(!s)return'';const sc=calcScore(s),et=eTier(s),rd=s.r||1,scCls=sc>=72?'score-high':sc>=60?'score-mid':sc>=40?'score-low':'score-bad';const grad=sc>=60?'linear-gradient(180deg,#16A34A,#15803D)':sc>=40?'linear-gradient(180deg,#CA8A04,#A16207)':'linear-gradient(180deg,#DC2626,#B91C1C)';/* Render as an <a> pointing at the standalone supplement page so
    supplement-modal.js intercepts the click and opens the FULL detailed
    supplement page in an iframe overlay (drug interactions, brand
@@ -6829,6 +6829,8 @@ function switchTab(tab){
     document.body.className = document.body.className
       .replace(/\btab-(supplements|research|profile|about)\b/g, '').trim();
     document.body.classList.add('tab-' + tab);
+    document.documentElement.classList.remove('tab-supplements', 'tab-research', 'tab-profile', 'tab-about');
+    document.documentElement.classList.add('tab-' + tab);
   } catch(_){}
   if(tab==='about'){
     const src=document.getElementById('about-content-inline');

@@ -2,7 +2,7 @@
 
 **[supplementscore.org](https://supplementscore.org/)** — SupplementScore is independent and takes no industry funding. Evidence-based supplement reference. No sponsorships, no affiliate links, no paid placements.
 
-Every supplement is scored from peer-reviewed clinical trials and meta-analyses. Sources are weighted by funding independence and methodological strength. When the evidence changes, the score changes — and we keep a [public log](https://supplementscore.org/changed-our-mind.html) of every reversal.
+Every supplement is scored from peer-reviewed clinical trials and meta-analyses. Sources are weighted by funding independence and methodological strength. When the evidence changes, the score changes, and we keep a [public log](https://supplementscore.org/about.html#promotion) of every reversal.
 
 ---
 
@@ -12,13 +12,15 @@ This is the static site that powers `supplementscore.org`. It deploys directly t
 
 | Surface | Count | Path |
 |---|---|---|
-| Supplements scored | 780 | `data.js` (canonical); `/s/<slug>` aliases redirect to `supplement.html?slug=` |
+| Supplements scored | 734 | `data.js` (canonical). Prerendered pages live at `/supplement/<slug>.html` |
+| Studies cited | 3,222 | Unique PubMed IDs across the site |
+| Sources | 61 | Registry listed on `/about.html#sources` |
 | Articles | ~590 | `a/*.html` |
 | Condition deep-dives | 61 | `condition/*.html` (plus two legacy redirect stubs) |
 | Comparison guides | 128 | `compare/*.html` |
 | Symptom-domain hubs | 16 | `sx/*.html` |
 | OG social cards | auto-generated | `og/` |
-| Languages | English only | Former `/fr/` and `/es/` URLs redirect to the matching English page |
+| Languages | English only | Retired `/fr/` and `/es/` URLs return 404 |
 
 Total: ~850 indexable HTML pages, all with their own canonical URL, meta description, and JSON-LD where appropriate.
 
@@ -83,18 +85,18 @@ Industry-funded trials are not excluded from scoring, but they cannot solo-promo
 ├── compare.html            # Two-supplement side-by-side tool
 ├── symptom.html            # Symptom-to-supplement picker
 ├── build.html              # Personalized stack wizard
-├── changed-our-mind.html   # Public log of score reversals
+├── changed-our-mind.html   # Redirects to /about.html#promotion
 │
 ├── a/                      # Article detail pages (~590)
 ├── s/                      # Short-slug aliases → supplement.html?slug=
 ├── condition/              # Condition deep-dive protocols (61)
 ├── compare/                # Comparison guides
 ├── sx/                     # Symptom-domain hubs (16)
-├── fr/, es/                # English-only redirect stubs for retired locales
+├── fr/, es/                # Retired locale paths. /fr/ and /es/ return 404
 ├── og/                     # OG social cards
 ├── data/                   # Open-data exports (JSON + CSV)
 │
-├── data.js                 # Master supplement dataset (780 entries)
+├── data.js                 # Master supplement dataset (734 entries)
 ├── app.js                  # Main app logic (filtering, rendering, search)
 ├── styles.css              # Direction C brand system
 ├── sw.js                   # Service worker (offline support)

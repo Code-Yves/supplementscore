@@ -29,6 +29,11 @@ async function goto(page, urlPath) {
   await page.evaluate(async () => {
     if (document.fonts && document.fonts.ready) await document.fonts.ready;
   });
+  const pathOnly = String(urlPath || '').split('?')[0].split('#')[0];
+  if (pathOnly === '/' || pathOnly === '/index.html' || pathOnly === '') {
+    await page.evaluate(() => { if (typeof window.__ssLoadHome === 'function') window.__ssLoadHome(); });
+    await page.waitForFunction(() => typeof window.LIST_LOAD_MS === 'number' && window.__ssHomeReady === true, null, { timeout: 60000 });
+  }
   return response;
 }
 

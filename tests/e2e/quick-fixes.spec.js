@@ -20,6 +20,7 @@ test('browse no longer points at a Discover tab', async ({ page }) => {
   const text = await page.locator('body').innerText();
   expect(text).not.toMatch(/Discover tab/i);
   expect(text).toContain('search box on the home page');
+  expect(text).toContain('734 supplements');
 });
 
 test('creatine versus beta-alanine is Performance', async ({ page }) => {
