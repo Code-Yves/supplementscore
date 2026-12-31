@@ -812,8 +812,8 @@
 @media(max-width:380px){
   .sfbar .cdd-btn{padding:8px 4px !important;font-size:10px;}
   .sfbar .cdd-lbl{font-size:10px;}
-  #sfbar-main .cdd-btn{padding:8px 12px 8px 16px !important;font-size:15px !important;}
-  #sfbar-main .cdd-lbl{font-size:20px !important;line-height:26px !important;}
+  #sfbar-main .cdd-btn{padding:8px 10px 8px 12px !important;font-size:14px !important;}
+  #sfbar-main .cdd-lbl{font-size:clamp(1.05rem, 0.9rem + 0.8vw, 1.35rem) !important;line-height:1.2 !important;}
 }
 /* Anchor the sort menu to the right edge so it doesn't overflow the viewport
    when the chip sits at the right of the row */

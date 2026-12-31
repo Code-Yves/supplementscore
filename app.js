@@ -5253,7 +5253,7 @@ window._ssApplyPendingPick=_ssApplyPendingPick;
 function _cddPark(){}
 function _cddUnpark(){}
 function _cddFit(menu,wrap){
-  if(!menu||!wrap||window.innerWidth<=600)return;
+  if(!menu||!wrap||window.innerWidth<800)return;
   menu.style.left='';
   menu.style.right='';
   var rect=menu.getBoundingClientRect();

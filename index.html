@@ -584,18 +584,11 @@ a.rc-close,a.pg-close-fab,a.reader-close-fab{touch-action:manipulation}
 
 /* Homepage filter tiles. Question-style cards (direction D).
    Base rules only: an ID selector outranks the older .sfbar classes. */
-.sfbar-heading{
-  margin:0 0 10px;
-  color:#155A50;
-  font-size:13px;
-  font-weight:700;
-  letter-spacing:.04em;
-  line-height:1.3;
-}
 #sfbar-main.sfbar{
   display:grid;
   grid-template-columns:repeat(3, minmax(0, 1fr));
-  grid-auto-rows:auto;
+  grid-auto-rows:1fr;
+  align-items:stretch;
   gap:16px;
   width:100%;
   height:auto;
@@ -612,20 +605,24 @@ a.rc-close,a.pg-close-fab,a.reader-close-fab{touch-action:manipulation}
 #sfbar-main > .cdd{
   display:flex;
   flex-direction:column;
+  align-items:stretch;
   position:relative;
   min-width:0;
   width:auto;
   max-width:none;
+  height:100%;
 }
 #sfbar-main .cdd-card{
   display:flex;
   flex-direction:column;
   align-items:center;
   text-align:center;
+  flex:1 1 auto;
   width:100%;
-  min-height:264px;
+  height:100%;
+  min-height:0;
   margin:0;
-  padding:20px;
+  padding:16px;
   box-sizing:border-box;
   border:1px solid #A9A190;
   border-radius:12px;
@@ -637,16 +634,17 @@ a.rc-close,a.pg-close-fab,a.reader-close-fab{touch-action:manipulation}
   display:flex;
   flex-direction:column;
   align-items:center;
-  gap:12px;
+  gap:10px;
   width:100%;
+  min-width:0;
 }
 #sfbar-main .cdd-iconbox{
   display:flex;
   align-items:center;
   justify-content:center;
   flex:none;
-  width:48px;
-  height:48px;
+  width:44px;
+  height:44px;
   background:#F8F5EE;
   border:1px solid #A8B8AC;
   border-radius:12px;
@@ -654,26 +652,30 @@ a.rc-close,a.pg-close-fab,a.reader-close-fab{touch-action:manipulation}
 }
 #sfbar-main .cdd-ico{
   display:block;
-  width:26px;
-  height:26px;
+  width:24px;
+  height:24px;
   color:#155A50;
-  flex:0 0 26px;
+  flex:0 0 24px;
 }
 #sfbar-main .cdd-lbl{
   display:block;
+  width:100%;
+  min-width:0;
   color:#0c0a09;
-  font-size:22px;
+  font-size:clamp(1.05rem, 0.9rem + 0.8vw, 1.35rem);
   font-weight:700;
-  line-height:28px;
-  letter-spacing:-.45px;
+  line-height:1.2;
+  letter-spacing:-.03em;
   text-wrap:balance;
 }
 #sfbar-main .cdd-desc{
   display:block;
+  width:100%;
+  min-width:0;
   color:#57534e;
-  font-size:14px;
+  font-size:13px;
   font-weight:400;
-  line-height:21px;
+  line-height:18px;
   margin-top:6px;
   text-wrap:balance;
   white-space:normal;
@@ -684,11 +686,13 @@ a.rc-close,a.pg-close-fab,a.reader-close-fab{touch-action:manipulation}
   align-items:center;
   justify-content:center;
   gap:0;
+  width:100%;
+  min-width:0;
   color:#155A50;
-  font-size:14px;
+  font-size:13px;
   font-weight:500;
-  line-height:20px;
-  margin:16px 0;
+  line-height:18px;
+  margin:12px 0;
 }
 #sfbar-main .cdd-ex{
   appearance:none;
@@ -696,12 +700,13 @@ a.rc-close,a.pg-close-fab,a.reader-close-fab{touch-action:manipulation}
   background:transparent;
   color:#155A50;
   font:inherit;
-  font-size:14px;
+  font-size:13px;
   font-weight:500;
-  line-height:20px;
+  line-height:18px;
   padding:0;
   margin:0;
   min-height:0;
+  white-space:nowrap;
   cursor:pointer;
 }
 #sfbar-main .cdd-ex:hover,
@@ -712,6 +717,7 @@ a.rc-close,a.pg-close-fab,a.reader-close-fab{touch-action:manipulation}
 #sfbar-main .cdd-dot{
   color:#155A50;
   padding:0;
+  white-space:pre;
 }
 #sfbar-main .cdd-btn{
   display:flex;
@@ -721,11 +727,12 @@ a.rc-close,a.pg-close-fab,a.reader-close-fab{touch-action:manipulation}
   gap:8px;
   position:relative;
   width:100%;
+  max-width:100%;
   height:auto;
   min-height:44px;
   max-height:none;
   margin:auto 0 0;
-  padding:8px 12px 8px 16px;
+  padding:8px 10px 8px 12px;
   box-sizing:border-box;
   border:1px solid #155A50;
   border-radius:8px;
@@ -734,16 +741,20 @@ a.rc-close,a.pg-close-fab,a.reader-close-fab{touch-action:manipulation}
   box-shadow:none;
   color:#155A50;
   font:inherit;
-  font-size:15px;
+  font-size:14px;
   font-weight:650;
   cursor:pointer;
   transform:none;
   filter:none;
   text-align:left;
 }
+
 #sfbar-main .cdd-action{
   display:block;
+  flex:1 1 auto;
   min-width:0;
+  white-space:normal;
+  overflow-wrap:anywhere;
 }
 #sfbar-main .cdd-chev{
   display:block;
@@ -803,7 +814,7 @@ a.rc-close,a.pg-close-fab,a.reader-close-fab{touch-action:manipulation}
   grid-column:auto;
   grid-row:auto;
   width:min(400px, max(280px, 100%));
-  min-width:280px;
+  min-width:min(280px, calc(100vw - 24px));
   max-width:min(400px, calc(100vw - 24px));
   max-height:min(70vh, 420px);
   margin:0;
@@ -852,19 +863,22 @@ a.rc-close,a.pg-close-fab,a.reader-close-fab{touch-action:manipulation}
   line-height:1.3;
   color:#57534e;
 }
-@media (max-width:600px){
+@media (max-width:799px){
   #sfbar-main.sfbar{
     grid-template-columns:1fr;
+    grid-auto-rows:auto;
     gap:12px;
   }
+  #sfbar-main > .cdd{height:auto}
   #sfbar-main .cdd-card{
     display:grid;
     grid-template-columns:44px minmax(0,1fr);
     column-gap:12px;
     align-items:start;
     text-align:left;
+    height:auto;
     min-height:0;
-    padding:16px;
+    padding:14px;
   }
   #sfbar-main .cdd-head{display:contents}
   #sfbar-main .cdd-iconbox{
@@ -874,20 +888,15 @@ a.rc-close,a.pg-close-fab,a.reader-close-fab{touch-action:manipulation}
     width:44px;
     height:44px;
   }
-  #sfbar-main .cdd-ico{width:24px;height:24px;flex-basis:24px}
   #sfbar-main .cdd-lbl{
     grid-column:2;
     grid-row:1;
     align-self:center;
-    font-size:20px;
-    line-height:26px;
   }
   #sfbar-main .cdd-desc{
     grid-column:1 / -1;
     grid-row:2;
-    margin-top:10px;
-    font-size:15px;
-    line-height:22px;
+    margin-top:8px;
   }
   #sfbar-main .cdd-examples{
     grid-column:1 / -1;
@@ -900,7 +909,6 @@ a.rc-close,a.pg-close-fab,a.reader-close-fab{touch-action:manipulation}
     grid-row:4;
     margin:0;
     min-height:44px;
-    padding:8px 12px 8px 16px;
   }
   #sfbar-main .cdd-menu,
   #sfbar-main #pop-filter-wrap .cdd-menu,
@@ -918,12 +926,12 @@ a.rc-close,a.pg-close-fab,a.reader-close-fab{touch-action:manipulation}
 }
 @media (max-width:380px){
   #sfbar-main .cdd-btn{
-    padding:8px 12px 8px 16px !important;
-    font-size:15px !important;
+    padding:8px 10px 8px 12px !important;
+    font-size:14px !important;
   }
   #sfbar-main .cdd-lbl{
-    font-size:20px !important;
-    line-height:26px !important;
+    font-size:clamp(1.05rem, 0.9rem + 0.8vw, 1.35rem) !important;
+    line-height:1.2 !important;
   }
 }
 #s-content .pop-head{
@@ -953,8 +961,8 @@ h1,h2,h3,.article-title,.hub-title,.det-h1,.mag-lead h2,.mag-side h2,.mag-side h
 #hero.mag a.mag-arrow{text-decoration:none;color:#155A50}
 
 </style>
-<link rel="stylesheet" href="/styles.css?v=bb05e111">
-<link rel="stylesheet" href="index.css?v=a636fbe1">
+<link rel="stylesheet" href="/styles.css?v=8e8009cb">
+<link rel="stylesheet" href="index.css?v=ae85d0a6">
 <link rel="stylesheet" href="research-hybrid.css">
   <!-- Analytics: uncomment one line below to enable Plausible (privacy-friendly, no cookies, GDPR-clean).
        Sign up at https://plausible.io and replace the data-domain if needed. -->
@@ -1169,8 +1177,7 @@ h1,h2,h3,.article-title,.hub-title,.det-h1,.mag-lead h2,.mag-side h2,.mag-side h
     </form>
   </div>
   <div class="sfbar-row">
-    <p class="sfbar-heading" id="sfbar-heading">Find supplements by</p>
-    <div class="sfbar" id="sfbar-main" role="group" aria-labelledby="sfbar-heading">
+    <div class="sfbar" id="sfbar-main" role="group" aria-label="Find supplements by">
       <div class="cdd" id="cat-filter-wrap">
         <div class="cdd-card">
           <div class="cdd-head">
@@ -4584,7 +4591,7 @@ window.ssFooterContrib = window.ssFooterContrib || function(e){
     'data-articles.js?v=648dbc65',
     'pairings-data.js?v=804d5a6b',
     'research-cats.js',
-    'app.js?v=b1349443',
+    'app.js?v=8118414c',
     'pdf-export.js?v=d8c6c97c',
     'a/manifest.js?v=0324b59d',
     'search-index.js?v=7a5db467',

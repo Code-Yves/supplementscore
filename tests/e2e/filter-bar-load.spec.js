@@ -220,6 +220,103 @@ test.describe('homepage filter bar load', () => {
     expect(errors, errors.join('\n')).toEqual([]);
   });
 
+  test('tiles stay inside their cards and adapt across widths', async ({ page }, testInfo) => {
+    test.skip(testInfo.project.name !== 'desktop', 'width sweep uses the desktop project');
+    const errors = trackConsole(page);
+    await page.goto('/', { waitUntil: 'domcontentloaded', timeout: 60000 });
+    await waitForBar(page);
+
+    const widths = [320, 375, 390, 430, 530, 640, 768, 900, 1024, 1280];
+    for (const width of widths) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.locator('#sfbar-main').scrollIntoViewIfNeeded();
+      const layout = await page.evaluate(() => {
+        function lineCount(el) {
+          const range = document.createRange();
+          range.selectNodeContents(el);
+          const tops = [...range.getClientRects()].map((rect) => Math.round(rect.top));
+          return new Set(tops).size;
+        }
+        function box(el) {
+          const rect = el.getBoundingClientRect();
+          return { left: rect.left, right: rect.right, top: rect.top, bottom: rect.bottom, width: rect.width, height: rect.height };
+        }
+        const search = document.querySelector('.ix-hero .ix-search') || document.getElementById('ix-hero-form');
+        const bar = document.getElementById('sfbar-main');
+        const heading = document.querySelector('.sfbar-heading, #sfbar-heading');
+        const visibleHeading = [...document.querySelectorAll('body *')].some((el) => {
+          if (el.closest('#sfbar-main') || el.children.length) return false;
+          return (el.textContent || '').trim() === 'Find supplements by';
+        });
+        const cards = [...document.querySelectorAll('#sfbar-main .cdd-card')].map((card) => {
+          const cardBox = box(card);
+          const parts = [...card.querySelectorAll('.cdd-lbl, .cdd-desc, .cdd-examples, .cdd-ex, .cdd-btn, .cdd-action, .cdd-chev, .cdd-iconbox')];
+          const overflow = parts.filter((part) => {
+            const partBox = box(part);
+            return partBox.left < cardBox.left - 1 || partBox.right > cardBox.right + 1 || partBox.top < cardBox.top - 1 || partBox.bottom > cardBox.bottom + 1;
+          }).map((part) => part.className);
+          const btn = card.querySelector('.cdd-btn');
+          const action = card.querySelector('.cdd-action');
+          const chev = card.querySelector('.cdd-chev');
+          const actionBox = box(action);
+          const chevBox = box(chev);
+          return {
+            width: cardBox.width,
+            height: cardBox.height,
+            btnBottom: box(btn).bottom,
+            titleLines: lineCount(card.querySelector('.cdd-lbl')),
+            overflow,
+            chevronOverlap: chevBox.left < actionBox.right - 1 && chevBox.right > actionBox.left + 1 && chevBox.top < actionBox.bottom - 1 && chevBox.bottom > actionBox.top + 1,
+            examples: card.querySelector('.cdd-examples').textContent.replace(/\s+/g, ' ').trim(),
+          };
+        });
+        return {
+          headingPresent: !!heading || visibleHeading,
+          aria: bar.getAttribute('aria-label'),
+          columns: getComputedStyle(bar).gridTemplateColumns.split(' ').length,
+          scroll: document.documentElement.scrollWidth,
+          client: document.documentElement.clientWidth,
+          searchLeft: search ? search.getBoundingClientRect().left : null,
+          barLeft: bar.getBoundingClientRect().left,
+          searchRight: search ? search.getBoundingClientRect().right : null,
+          barRight: bar.getBoundingClientRect().right,
+          cards,
+        };
+      });
+
+      expect(layout.headingPresent, width + ' heading text').toBe(false);
+      expect(layout.aria, width + ' accessible name').toBe('Find supplements by');
+      expect(layout.scroll, width + ' horizontal scroll').toBeLessThanOrEqual(layout.client + 1);
+      expect(Math.abs(layout.barLeft - layout.searchLeft), width + ' left edge matches search').toBeLessThanOrEqual(1);
+      expect(Math.abs(layout.barRight - layout.searchRight), width + ' right edge matches search').toBeLessThanOrEqual(1);
+      expect(layout.cards, width + ' three tiles').toHaveLength(3);
+      for (const card of layout.cards) {
+        expect(card.overflow, width + ' tile overflow').toEqual([]);
+        expect(card.chevronOverlap, width + ' chevron overlaps label').toBe(false);
+      }
+      expect(layout.cards.map((card) => card.examples)).toEqual([
+        'Sleep · Focus · Joints',
+        'Children · Pregnancy · 65+',
+        'Guide · Safety Alert · Top 10',
+      ]);
+
+      if (width >= 800) {
+        expect(layout.columns, width + ' three across').toBe(3);
+        const heights = layout.cards.map((card) => card.height);
+        const bottoms = layout.cards.map((card) => card.btnBottom);
+        expect(Math.max(...heights) - Math.min(...heights), width + ' equal card heights').toBeLessThanOrEqual(1);
+        expect(Math.max(...bottoms) - Math.min(...bottoms), width + ' buttons share a baseline').toBeLessThanOrEqual(1);
+        for (const card of layout.cards) {
+          expect(card.width, width + ' tile width').toBeGreaterThanOrEqual(239);
+          expect(card.titleLines, width + ' title lines').toBeLessThanOrEqual(2);
+        }
+      } else {
+        expect(layout.columns, width + ' stacked').toBe(1);
+      }
+    }
+    expect(errors, errors.join('\n')).toEqual([]);
+  });
+
   test('back from a subpage still shows the tiles', async ({ page }) => {
     const errors = trackConsole(page);
     await page.goto('/', { waitUntil: 'domcontentloaded', timeout: 60000 });
