@@ -6,7 +6,6 @@ const EXPLORE = [
   ['Conditions', '/condition/'],
   ['Compare', '/compare/index.html'],
   ['Research', '/#research'],
-  ['Search', '/search.html'],
 ];
 const ABOUT = [
   ['About', '/about.html'],
@@ -36,6 +35,13 @@ async function expectFooterNav(page) {
     expect(box.height, name + ' height').toBeGreaterThanOrEqual(44);
   }
   await expect(footer.locator('a[href="mailto:editorial@supplementscore.org"]')).toHaveText('Contact');
+  const weights = await footer.locator('.site-footer-col a, .site-footer-legal a').evaluateAll((links) => {
+    return links.map((link) => getComputedStyle(link).fontWeight);
+  });
+  expect(weights.length).toBeGreaterThan(0);
+  for (const weight of weights) expect(weight, 'footer links are regular weight').toBe('400');
+  await expect(footer.locator('a[href="/search.html"]')).toHaveCount(0);
+  await expect(footer.getByRole('link', { name: 'Search', exact: true })).toHaveCount(0);
   await expect(footer.locator('a[href="/evidence-guide.html"]')).toHaveCount(0);
   await expect(footer.locator('a[href="/transparency.html"]')).toHaveCount(0);
   await expect(footer.locator('a', { hasText: 'Topics' })).toHaveCount(0);
@@ -83,9 +89,11 @@ test('inner pages keep a wordmark home link and grouped footer', async ({ page }
   }
 });
 
-test('footer search opens the search page', async ({ page }) => {
-  await goto(page, '/about.html');
-  await page.locator('footer.site-footer a[href="/search.html"]').click();
+test('homepage search still opens the search page', async ({ page }) => {
+  await goto(page, '/');
+  await expect(page.locator('#ix-hero-form')).toHaveAttribute('action', 'search.html');
+  await page.locator('#ix-hero-search').fill('magne');
+  await page.locator('#ix-hero-form').evaluate((form) => form.requestSubmit());
   await page.waitForURL(/\/search\.html/);
   await expect(page.locator('#sr-q')).toBeVisible();
 });

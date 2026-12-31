@@ -48,6 +48,7 @@ body.is-modal .ss-mark{display:none}
   min-height:44px;
   padding:0;
   box-sizing:border-box;
+  font-weight:400;
 }
 .ssux-bc{
   max-width:1024px;

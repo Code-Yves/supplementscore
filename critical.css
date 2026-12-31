@@ -241,13 +241,21 @@ h1,h2,.lede,.det-tldr{text-wrap:pretty;text-wrap:balance}
 }
 a.rc-close,a.pg-close-fab,a.reader-close-fab{touch-action:manipulation}
 
-/* Homepage category bar. Four equal cells, in-flow menu.
+/* Homepage filter tiles. Three card-like entry points.
    Base rules only: an ID selector outranks the older .sfbar classes. */
+.sfbar-heading{
+  margin:0 0 10px;
+  color:#155A50;
+  font-size:13px;
+  font-weight:700;
+  letter-spacing:.04em;
+  line-height:1.3;
+}
 #sfbar-main.sfbar{
   display:grid;
-  grid-template-columns:repeat(4, minmax(0, 1fr));
+  grid-template-columns:repeat(3, minmax(0, 1fr));
   grid-auto-rows:auto;
-  gap:0;
+  gap:12px;
   width:100%;
   height:auto;
   min-height:0;
@@ -255,34 +263,35 @@ a.rc-close,a.pg-close-fab,a.reader-close-fab{touch-action:manipulation}
   margin:0 0 32px;
   padding:0;
   box-sizing:border-box;
-  border:1px solid #dcdad7;
+  border:0;
   border-radius:0;
-  background:#f6f2ea;
+  background:transparent;
   overflow:visible;
 }
 #sfbar-main > .cdd{
-  display:contents;
+  display:block;
+  position:relative;
   min-width:0;
   width:auto;
   max-width:none;
 }
 #sfbar-main .cdd-btn{
   display:flex;
-  flex-direction:row;
-  align-items:center;
-  justify-content:center;
-  gap:6px;
-  grid-row:1;
+  flex-direction:column;
+  align-items:flex-start;
+  justify-content:flex-start;
+  gap:10px;
+  position:relative;
   width:100%;
-  height:48px;
-  min-height:48px;
-  max-height:48px;
+  height:auto;
+  min-height:148px;
+  max-height:none;
   margin:0;
-  padding:0 8px;
+  padding:16px 36px 14px 16px;
   box-sizing:border-box;
-  border:0;
-  border-radius:0;
-  background:transparent;
+  border:1px solid #cfc8bb;
+  border-radius:12px;
+  background:#fbf8f2;
   background-image:none;
   box-shadow:none;
   color:#0c0a09;
@@ -290,32 +299,54 @@ a.rc-close,a.pg-close-fab,a.reader-close-fab{touch-action:manipulation}
   cursor:pointer;
   transform:none;
   filter:none;
+  text-align:left;
 }
-#sfbar-main .cdd:not(:last-child) > .cdd-btn{
-  border-right:1px solid #dcdad7;
+#sfbar-main .cdd-ico{
+  display:block;
+  width:22px;
+  height:22px;
+  color:#155A50;
+  flex:0 0 22px;
 }
-#sfbar-main .cdd-ico{display:none}
+#sfbar-main .cdd-copy{
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+  min-width:0;
+  width:100%;
+}
 #sfbar-main .cdd-chev{
   display:block;
-  width:10px;
-  height:10px;
-  flex:0 0 10px;
-  color:currentColor;
+  position:absolute;
+  top:18px;
+  right:16px;
+  width:12px;
+  height:12px;
+  flex:0 0 12px;
+  color:#155A50;
 }
 #sfbar-main .cdd-lbl{
   color:#0c0a09;
-  font-size:14px;
-  font-weight:600;
-  line-height:18px;
+  font-size:18px;
+  font-weight:700;
+  line-height:22px;
   letter-spacing:0;
   white-space:nowrap;
 }
+#sfbar-main .cdd-desc{
+  color:#57534e;
+  font-size:13px;
+  font-weight:400;
+  line-height:1.35;
+  white-space:normal;
+}
 #sfbar-main .cdd-btn.on,
 #sfbar-main .cdd-open > .cdd-btn{
-  background:transparent;
+  background:#fbf8f2;
   background-image:none;
   color:#155A50;
-  box-shadow:inset 0 -3px 0 #155A50;
+  border-color:#155A50;
+  box-shadow:inset 0 0 0 1px #155A50;
 }
 #sfbar-main .cdd-btn.on .cdd-lbl,
 #sfbar-main .cdd-btn.on .cdd-chev,
@@ -330,8 +361,9 @@ a.rc-close,a.pg-close-fab,a.reader-close-fab{touch-action:manipulation}
 #sfbar-main:has(.cdd-open) #art-filter-wrap:not(.cdd-open) > .cdd-btn,
 #sfbar-main:has(.cdd-open) #art-filter-wrap:not(.cdd-open) > .cdd-btn.on{
   color:#0c0a09;
-  background:transparent;
+  background:#fbf8f2;
   box-shadow:none;
+  border-color:#cfc8bb;
 }
 #sfbar-main:has(.cdd-open) > .cdd:not(.cdd-open) > .cdd-btn .cdd-lbl,
 #sfbar-main:has(.cdd-open) > .cdd:not(.cdd-open) > .cdd-btn .cdd-chev,
@@ -340,7 +372,8 @@ a.rc-close,a.pg-close-fab,a.reader-close-fab{touch-action:manipulation}
 }
 @media (hover:hover) and (pointer:fine){
   #sfbar-main .cdd-btn:hover{
-    background:rgba(21,90,80,.08);
+    background:#fff;
+    border-color:#155A50;
   }
   #sfbar-main .cdd-btn:hover .cdd-lbl,
   #sfbar-main #art-filter-wrap .cdd-btn:hover .cdd-lbl{
@@ -350,30 +383,34 @@ a.rc-close,a.pg-close-fab,a.reader-close-fab{touch-action:manipulation}
 #sfbar-main .cdd-btn:focus-visible,
 #sfbar-main .cdd-item:focus-visible{
   outline:2px solid #155A50;
-  outline-offset:-2px;
+  outline-offset:2px;
 }
 #sfbar-main .cdd-menu{
   display:none;
-  position:static;
-  top:auto;
-  left:auto;
+  position:absolute;
+  top:calc(100% + 6px);
+  left:0;
   right:auto;
-  grid-column:1 / -1;
-  grid-row:2;
-  width:100%;
-  min-width:0;
-  max-width:none;
+  grid-column:auto;
+  grid-row:auto;
+  width:min(400px, max(280px, 100%));
+  min-width:280px;
+  max-width:min(400px, calc(100vw - 24px));
   max-height:min(70vh, 420px);
   margin:0;
   padding:4px;
   box-sizing:border-box;
-  border:0;
-  border-top:1px solid #dcdad7;
-  border-radius:0;
-  box-shadow:none;
+  border:1px solid #dcdad7;
+  border-radius:12px;
+  box-shadow:0 10px 30px rgba(0,0,0,.1);
   background:#f6f2ea;
-  z-index:auto;
+  z-index:90;
   overflow:auto;
+}
+#sfbar-main #pop-filter-wrap .cdd-menu,
+#sfbar-main #art-filter-wrap .cdd-menu{
+  left:auto;
+  right:0;
 }
 #sfbar-main .cdd-menu.open{display:block}
 #sfbar-main .cdd-item{
@@ -381,7 +418,9 @@ a.rc-close,a.pg-close-fab,a.reader-close-fab{touch-action:manipulation}
   box-sizing:border-box;
   display:flex;
   flex-direction:column;
+  align-items:stretch;
   justify-content:center;
+  gap:8px;
   padding:8px 12px;
   border-radius:0;
   color:#0c0a09;
@@ -392,12 +431,50 @@ a.rc-close,a.pg-close-fab,a.reader-close-fab{touch-action:manipulation}
   background:rgba(21,90,80,.08);
   outline:none;
 }
+#sfbar-main .cdd-item .art-name{
+  font-size:14px;
+  font-weight:600;
+  line-height:1.25;
+  color:#0c0a09;
+}
+#sfbar-main .cdd-item .art-blurb{
+  font-size:12px;
+  font-weight:400;
+  line-height:1.3;
+  color:#57534e;
+}
 @media (max-width:600px){
-  #sfbar-main .cdd-lbl{font-size:12px}
-  #sfbar-main .cdd-btn{padding:0 4px;gap:2px}
-  #sfbar-main .cdd-menu{
+  #sfbar-main.sfbar{
+    grid-template-columns:1fr;
+    gap:8px;
+  }
+  #sfbar-main .cdd-btn{
+    min-height:88px;
+    flex-direction:row;
+    align-items:center;
+    padding:12px 14px;
+    gap:12px;
+  }
+  #sfbar-main .cdd-lbl{font-size:16px;line-height:20px}
+  #sfbar-main .cdd-desc{font-size:12px}
+  #sfbar-main .cdd-chev{
+    position:static;
+    margin-left:auto;
+    top:auto;
+    right:auto;
+  }
+  #sfbar-main .cdd-menu,
+  #sfbar-main #pop-filter-wrap .cdd-menu,
+  #sfbar-main #art-filter-wrap .cdd-menu{
+    position:static;
+    left:auto;
+    right:auto;
+    width:100%;
+    min-width:0;
+    max-width:none;
     max-height:none;
     overflow:visible;
+    margin-top:6px;
   }
 }
 #s-content .pop-head{

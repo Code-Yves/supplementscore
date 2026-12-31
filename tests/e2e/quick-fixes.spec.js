@@ -67,7 +67,7 @@ test('homepage search dropdown paints above the filter bar', async ({ page }, te
     const bar = document.querySelector('#main-sticky');
     const menuBox = menu.getBoundingClientRect();
     const barBox = bar.getBoundingClientRect();
-    const y = Math.min(menuBox.bottom - 8, barBox.bottom - 8);
+    const y = Math.min(menuBox.bottom - 8, barBox.bottom - 8, window.innerHeight - 8);
     if (y < barBox.top || y < menuBox.top) return { overlaps: false };
     const el = document.elementFromPoint(menuBox.left + 24, y);
     return { overlaps: true, inMenu: !!(el && el.closest('#ix-ac')) };
