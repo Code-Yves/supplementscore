@@ -115,13 +115,18 @@ test.describe('homepage category menus', () => {
     await quietLoader(page);
 
     const cells = await page.evaluate(() => {
-      return [...document.querySelectorAll('#sfbar-main .cdd-btn')].map((button) => {
-        const rect = button.getBoundingClientRect();
-        return { w: Math.round(rect.width), h: Math.round(rect.height) };
+      return [...document.querySelectorAll('#sfbar-main .cdd-card')].map((card) => {
+        const rect = card.getBoundingClientRect();
+        const btn = card.querySelector('.cdd-btn');
+        const btnRect = btn ? btn.getBoundingClientRect() : { height: 0 };
+        return { w: Math.round(rect.width), h: Math.round(rect.height), btnH: Math.round(btnRect.height) };
       });
     });
     expect(cells, 'three filter tiles').toHaveLength(3);
-    for (const cell of cells) expect(cell.h, 'tile height').toBeGreaterThanOrEqual(88);
+    for (const cell of cells) {
+      expect(cell.h, 'tile height').toBeGreaterThanOrEqual(88);
+      expect(cell.btnH, 'dropdown tap target').toBeGreaterThanOrEqual(44);
+    }
     if (testInfo.project.name === 'desktop') {
       for (const cell of cells) expect(Math.abs(cell.w - cells[0].w), 'equal tile widths').toBeLessThanOrEqual(1);
     }
@@ -143,7 +148,7 @@ test.describe('homepage category menus', () => {
 
     const look = await page.evaluate(() => {
       const bar = document.getElementById('sfbar-main');
-      const tile = bar.querySelector('.cdd-btn');
+      const tile = bar.querySelector('.cdd-card');
       const tileCs = getComputedStyle(tile);
       const chevs = [...bar.querySelectorAll('.cdd-chev')].map((el) => {
         const s = getComputedStyle(el);

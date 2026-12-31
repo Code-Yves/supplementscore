@@ -496,7 +496,7 @@ header.ss-np-banner{display:none}
   body.tab-supplements .beta-bar{padding-left:var(--ss-np-pad,300px)}
 }
 #main-ui{min-height:calc(100svh - 240px)}
-#sfbar-main{min-height:148px}
+#sfbar-main{min-height:264px}
 @media(max-width:768px){
   html.tab-profile body,body.tab-profile,html.tab-research body,body.tab-research{padding-top:0 !important}
 }
@@ -582,7 +582,7 @@ header.ss-np-banner{display:none}
 h1,h2,.lede,.det-tldr{text-wrap:pretty;text-wrap:balance}
 a.rc-close,a.pg-close-fab,a.reader-close-fab{touch-action:manipulation}
 
-/* Homepage filter tiles. Three card-like entry points.
+/* Homepage filter tiles. Question-style cards (direction D).
    Base rules only: an ID selector outranks the older .sfbar classes. */
 .sfbar-heading{
   margin:0 0 10px;
@@ -596,7 +596,7 @@ a.rc-close,a.pg-close-fab,a.reader-close-fab{touch-action:manipulation}
   display:grid;
   grid-template-columns:repeat(3, minmax(0, 1fr));
   grid-auto-rows:auto;
-  gap:12px;
+  gap:16px;
   width:100%;
   height:auto;
   min-height:0;
@@ -610,121 +610,189 @@ a.rc-close,a.pg-close-fab,a.reader-close-fab{touch-action:manipulation}
   overflow:visible;
 }
 #sfbar-main > .cdd{
-  display:block;
+  display:flex;
+  flex-direction:column;
   position:relative;
   min-width:0;
   width:auto;
   max-width:none;
 }
-#sfbar-main .cdd-btn{
+#sfbar-main .cdd-card{
   display:flex;
   flex-direction:column;
-  align-items:flex-start;
-  justify-content:flex-start;
-  gap:10px;
+  align-items:center;
+  text-align:center;
+  width:100%;
+  min-height:264px;
+  margin:0;
+  padding:20px;
+  box-sizing:border-box;
+  border:1px solid #A9A190;
+  border-radius:12px;
+  background:#F4EFE6;
+  box-shadow:0 1px 2px rgba(12,10,9,.04);
+  color:#0c0a09;
+}
+#sfbar-main .cdd-head{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:12px;
+  width:100%;
+}
+#sfbar-main .cdd-iconbox{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex:none;
+  width:48px;
+  height:48px;
+  background:#F8F5EE;
+  border:1px solid #A8B8AC;
+  border-radius:12px;
+  color:#155A50;
+}
+#sfbar-main .cdd-ico{
+  display:block;
+  width:26px;
+  height:26px;
+  color:#155A50;
+  flex:0 0 26px;
+}
+#sfbar-main .cdd-lbl{
+  display:block;
+  color:#0c0a09;
+  font-size:22px;
+  font-weight:700;
+  line-height:28px;
+  letter-spacing:-.45px;
+  text-wrap:balance;
+}
+#sfbar-main .cdd-desc{
+  display:block;
+  color:#57534e;
+  font-size:14px;
+  font-weight:400;
+  line-height:21px;
+  margin-top:6px;
+  text-wrap:balance;
+  white-space:normal;
+}
+#sfbar-main .cdd-examples{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:center;
+  gap:0;
+  color:#155A50;
+  font-size:14px;
+  font-weight:500;
+  line-height:20px;
+  margin:16px 0;
+}
+#sfbar-main .cdd-ex{
+  appearance:none;
+  border:0;
+  background:transparent;
+  color:#155A50;
+  font:inherit;
+  font-size:14px;
+  font-weight:500;
+  line-height:20px;
+  padding:0;
+  margin:0;
+  min-height:0;
+  cursor:pointer;
+}
+#sfbar-main .cdd-ex:hover,
+#sfbar-main .cdd-ex:focus-visible{
+  text-decoration:underline;
+  text-underline-offset:2px;
+}
+#sfbar-main .cdd-dot{
+  color:#155A50;
+  padding:0;
+}
+#sfbar-main .cdd-btn{
+  display:flex;
+  flex-direction:row;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
   position:relative;
   width:100%;
   height:auto;
-  min-height:148px;
+  min-height:44px;
   max-height:none;
-  margin:0;
-  padding:16px 36px 14px 16px;
+  margin:auto 0 0;
+  padding:8px 12px 8px 16px;
   box-sizing:border-box;
-  border:1px solid #cfc8bb;
-  border-radius:12px;
-  background:#fbf8f2;
+  border:1px solid #155A50;
+  border-radius:8px;
+  background:#F8F5EE;
   background-image:none;
   box-shadow:none;
-  color:#0c0a09;
+  color:#155A50;
   font:inherit;
+  font-size:15px;
+  font-weight:650;
   cursor:pointer;
   transform:none;
   filter:none;
   text-align:left;
 }
-#sfbar-main .cdd-ico{
+#sfbar-main .cdd-action{
   display:block;
-  width:22px;
-  height:22px;
-  color:#155A50;
-  flex:0 0 22px;
-}
-#sfbar-main .cdd-copy{
-  display:flex;
-  flex-direction:column;
-  gap:4px;
   min-width:0;
-  width:100%;
 }
 #sfbar-main .cdd-chev{
   display:block;
-  position:absolute;
-  top:18px;
-  right:16px;
-  width:12px;
-  height:12px;
-  flex:0 0 12px;
+  position:static;
+  width:18px;
+  height:18px;
+  flex:0 0 18px;
   color:#155A50;
 }
-#sfbar-main .cdd-lbl{
-  color:#0c0a09;
-  font-size:18px;
-  font-weight:700;
-  line-height:22px;
-  letter-spacing:0;
-  white-space:nowrap;
+#sfbar-main .cdd-btn[aria-expanded="true"] .cdd-chev{
+  transform:rotate(180deg);
 }
-#sfbar-main .cdd-desc{
-  color:#57534e;
-  font-size:13px;
-  font-weight:400;
-  line-height:1.35;
-  white-space:normal;
+#sfbar-main .cdd.cdd-on > .cdd-card,
+#sfbar-main .cdd-open > .cdd-card{
+  border-color:#155A50;
+  box-shadow:0 0 0 1px #155A50;
 }
 #sfbar-main .cdd-btn.on,
-#sfbar-main .cdd-open > .cdd-btn{
-  background:#fbf8f2;
+#sfbar-main .cdd-open > .cdd-card > .cdd-btn{
+  background:#F8F5EE;
   background-image:none;
   color:#155A50;
   border-color:#155A50;
-  box-shadow:inset 0 0 0 1px #155A50;
-}
-#sfbar-main .cdd-btn.on .cdd-lbl,
-#sfbar-main .cdd-btn.on .cdd-chev,
-#sfbar-main .cdd-open > .cdd-btn .cdd-lbl,
-#sfbar-main .cdd-open > .cdd-btn .cdd-chev,
-#sfbar-main #art-filter-wrap .cdd-btn.on .cdd-lbl,
-#sfbar-main #art-filter-wrap.cdd-open > .cdd-btn .cdd-lbl{
-  color:#155A50;
-}
-#sfbar-main:has(.cdd-open) > .cdd:not(.cdd-open) > .cdd-btn,
-#sfbar-main:has(.cdd-open) > .cdd:not(.cdd-open) > .cdd-btn.on,
-#sfbar-main:has(.cdd-open) #art-filter-wrap:not(.cdd-open) > .cdd-btn,
-#sfbar-main:has(.cdd-open) #art-filter-wrap:not(.cdd-open) > .cdd-btn.on{
-  color:#0c0a09;
-  background:#fbf8f2;
   box-shadow:none;
-  border-color:#cfc8bb;
 }
-#sfbar-main:has(.cdd-open) > .cdd:not(.cdd-open) > .cdd-btn .cdd-lbl,
-#sfbar-main:has(.cdd-open) > .cdd:not(.cdd-open) > .cdd-btn .cdd-chev,
-#sfbar-main:has(.cdd-open) #art-filter-wrap:not(.cdd-open) > .cdd-btn .cdd-lbl{
-  color:#0c0a09;
+#sfbar-main:has(.cdd-open) > .cdd:not(.cdd-open) > .cdd-card{
+  border-color:#A9A190;
+  box-shadow:0 1px 2px rgba(12,10,9,.04);
 }
 @media (hover:hover) and (pointer:fine){
+  #sfbar-main .cdd-card:hover{
+    border-color:#155A50;
+    background:#F8F5EE;
+    box-shadow:0 4px 12px rgba(12,10,9,.08);
+  }
   #sfbar-main .cdd-btn:hover{
-    background:#fff;
+    background:#155A50;
+    color:#F8F4ED;
     border-color:#155A50;
   }
-  #sfbar-main .cdd-btn:hover .cdd-lbl,
-  #sfbar-main #art-filter-wrap .cdd-btn:hover .cdd-lbl{
-    color:inherit;
+  #sfbar-main .cdd-btn:hover .cdd-chev{
+    color:#F8F4ED;
   }
 }
 #sfbar-main .cdd-btn:focus-visible,
+#sfbar-main .cdd-ex:focus-visible,
 #sfbar-main .cdd-item:focus-visible{
-  outline:2px solid #155A50;
-  outline-offset:2px;
+  outline:3px solid #155A50;
+  outline-offset:3px;
 }
 #sfbar-main .cdd-menu{
   display:none;
@@ -787,22 +855,52 @@ a.rc-close,a.pg-close-fab,a.reader-close-fab{touch-action:manipulation}
 @media (max-width:600px){
   #sfbar-main.sfbar{
     grid-template-columns:1fr;
-    gap:8px;
-  }
-  #sfbar-main .cdd-btn{
-    min-height:88px;
-    flex-direction:row;
-    align-items:center;
-    padding:12px 14px;
     gap:12px;
   }
-  #sfbar-main .cdd-lbl{font-size:16px;line-height:20px}
-  #sfbar-main .cdd-desc{font-size:12px}
-  #sfbar-main .cdd-chev{
-    position:static;
-    margin-left:auto;
-    top:auto;
-    right:auto;
+  #sfbar-main .cdd-card{
+    display:grid;
+    grid-template-columns:44px minmax(0,1fr);
+    column-gap:12px;
+    align-items:start;
+    text-align:left;
+    min-height:0;
+    padding:16px;
+  }
+  #sfbar-main .cdd-head{display:contents}
+  #sfbar-main .cdd-iconbox{
+    grid-column:1;
+    grid-row:1;
+    align-self:center;
+    width:44px;
+    height:44px;
+  }
+  #sfbar-main .cdd-ico{width:24px;height:24px;flex-basis:24px}
+  #sfbar-main .cdd-lbl{
+    grid-column:2;
+    grid-row:1;
+    align-self:center;
+    font-size:20px;
+    line-height:26px;
+  }
+  #sfbar-main .cdd-desc{
+    grid-column:1 / -1;
+    grid-row:2;
+    margin-top:10px;
+    font-size:15px;
+    line-height:22px;
+  }
+  #sfbar-main .cdd-examples{
+    grid-column:1 / -1;
+    grid-row:3;
+    justify-content:flex-start;
+    margin:8px 0 12px;
+  }
+  #sfbar-main .cdd-btn{
+    grid-column:1 / -1;
+    grid-row:4;
+    margin:0;
+    min-height:44px;
+    padding:8px 12px 8px 16px;
   }
   #sfbar-main .cdd-menu,
   #sfbar-main #pop-filter-wrap .cdd-menu,
@@ -816,6 +914,16 @@ a.rc-close,a.pg-close-fab,a.reader-close-fab{touch-action:manipulation}
     max-height:none;
     overflow:visible;
     margin-top:6px;
+  }
+}
+@media (max-width:380px){
+  #sfbar-main .cdd-btn{
+    padding:8px 12px 8px 16px !important;
+    font-size:15px !important;
+  }
+  #sfbar-main .cdd-lbl{
+    font-size:20px !important;
+    line-height:26px !important;
   }
 }
 #s-content .pop-head{
@@ -845,8 +953,8 @@ h1,h2,h3,.article-title,.hub-title,.det-h1,.mag-lead h2,.mag-side h2,.mag-side h
 #hero.mag a.mag-arrow{text-decoration:none;color:#155A50}
 
 </style>
-<link rel="stylesheet" href="/styles.css?v=f33f8ccf">
-<link rel="stylesheet" href="index.css?v=227a4c24">
+<link rel="stylesheet" href="/styles.css?v=bb05e111">
+<link rel="stylesheet" href="index.css?v=a636fbe1">
 <link rel="stylesheet" href="research-hybrid.css">
   <!-- Analytics: uncomment one line below to enable Plausible (privacy-friendly, no cookies, GDPR-clean).
        Sign up at https://plausible.io and replace the data-domain if needed. -->
@@ -1064,27 +1172,54 @@ h1,h2,h3,.article-title,.hub-title,.det-h1,.mag-lead h2,.mag-side h2,.mag-side h
     <p class="sfbar-heading" id="sfbar-heading">Find supplements by</p>
     <div class="sfbar" id="sfbar-main" role="group" aria-labelledby="sfbar-heading">
       <div class="cdd" id="cat-filter-wrap">
-        <button type="button" class="cdd-btn" aria-haspopup="menu" aria-expanded="false" aria-controls="cat-filter-menu" onclick="window.__ssOpenFilter&amp;&amp;window.__ssOpenFilter('cat-filter')">
-          <svg class="cdd-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/></svg>
-          <span class="cdd-copy"><span class="cdd-lbl">Goal</span><span class="cdd-desc">Sleep, focus, joints, mood</span></span>
-          <svg class="cdd-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </button>
+        <div class="cdd-card">
+          <div class="cdd-head">
+            <span class="cdd-iconbox"><svg class="cdd-ico" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.1" fill="currentColor" stroke="none"/></svg></span>
+            <span class="cdd-lbl">What's your goal?</span>
+          </div>
+          <span class="cdd-desc">Find supplements for your goals.</span>
+          <div class="cdd-examples">
+            <button type="button" class="cdd-ex" onclick="event.stopPropagation();window.__ssPickShortcut&amp;&amp;window.__ssPickShortcut('cat','sleep')">Sleep</button><span class="cdd-dot" aria-hidden="true"> · </span><button type="button" class="cdd-ex" onclick="event.stopPropagation();window.__ssPickShortcut&amp;&amp;window.__ssPickShortcut('cat','focus')">Focus</button><span class="cdd-dot" aria-hidden="true"> · </span><button type="button" class="cdd-ex" onclick="event.stopPropagation();window.__ssPickShortcut&amp;&amp;window.__ssPickShortcut('cat','joints')">Joints</button>
+          </div>
+          <button type="button" class="cdd-btn" aria-haspopup="menu" aria-expanded="false" aria-controls="cat-filter-menu" onclick="window.__ssOpenFilter&amp;&amp;window.__ssOpenFilter('cat-filter')">
+            <span class="cdd-action">Choose a goal</span>
+            <svg class="cdd-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+        </div>
         <div class="cdd-menu" id="cat-filter-menu" role="menu" aria-label="Goal"></div>
       </div>
       <div class="cdd" id="pop-filter-wrap">
-        <button type="button" class="cdd-btn" aria-haspopup="menu" aria-expanded="false" aria-controls="pop-filter-menu" onclick="window.__ssOpenFilter&amp;&amp;window.__ssOpenFilter('pop-filter')">
-          <svg class="cdd-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
-          <span class="cdd-copy"><span class="cdd-lbl">Age &amp; Sex</span><span class="cdd-desc">Kids, adults, 50+, pregnancy</span></span>
-          <svg class="cdd-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </button>
+        <div class="cdd-card">
+          <div class="cdd-head">
+            <span class="cdd-iconbox"><svg class="cdd-ico" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8.5" cy="7.5" r="3.5"/><path d="M2.5 20v-1.5a6 6 0 0 1 12 0V20"/><circle cx="17" cy="8.5" r="2.75"/><path d="M17.5 14a4.5 4.5 0 0 1 4 4.5V20"/></svg></span>
+            <span class="cdd-lbl">Who's it for?</span>
+          </div>
+          <span class="cdd-desc">Narrow results to your life stage.</span>
+          <div class="cdd-examples">
+            <button type="button" class="cdd-ex" onclick="event.stopPropagation();window.__ssPickShortcut&amp;&amp;window.__ssPickShortcut('pop','children')">Children</button><span class="cdd-dot" aria-hidden="true"> · </span><button type="button" class="cdd-ex" onclick="event.stopPropagation();window.__ssPickShortcut&amp;&amp;window.__ssPickShortcut('pop','pregnant')">Pregnancy</button><span class="cdd-dot" aria-hidden="true"> · </span><button type="button" class="cdd-ex" onclick="event.stopPropagation();window.__ssPickShortcut&amp;&amp;window.__ssPickShortcut('open-pop','pop-filter')">65+</button>
+          </div>
+          <button type="button" class="cdd-btn" aria-haspopup="menu" aria-expanded="false" aria-controls="pop-filter-menu" onclick="window.__ssOpenFilter&amp;&amp;window.__ssOpenFilter('pop-filter')">
+            <span class="cdd-action">Choose a group</span>
+            <svg class="cdd-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+        </div>
         <div class="cdd-menu" id="pop-filter-menu" role="menu" aria-label="Age &amp; Sex"></div>
       </div>
       <div class="cdd" id="art-filter-wrap">
-        <button type="button" class="cdd-btn" aria-haspopup="menu" aria-expanded="false" aria-controls="art-filter-menu" onclick="window.__ssOpenFilter&amp;&amp;window.__ssOpenFilter('art-filter')">
-          <svg class="cdd-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h13a3 3 0 013 3v10a3 3 0 01-3 3H8l-4 3z"/><line x1="8" y1="9" x2="16" y2="9"/><line x1="8" y1="13" x2="13" y2="13"/></svg>
-          <span class="cdd-copy"><span class="cdd-lbl">Research</span><span class="cdd-desc">Guides, top 10 lists, safety alerts</span></span>
-          <svg class="cdd-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </button>
+        <div class="cdd-card">
+          <div class="cdd-head">
+            <span class="cdd-iconbox"><svg class="cdd-ico" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6.2L4.6 18.4A1.7 1.7 0 0 0 6.1 21h11.8a1.7 1.7 0 0 0 1.5-2.6L14 9.2V3"/><path d="M7.5 14.5h9"/></svg></span>
+            <span class="cdd-lbl">What do you want to read?</span>
+          </div>
+          <span class="cdd-desc">See what the research supports.</span>
+          <div class="cdd-examples">
+            <button type="button" class="cdd-ex" onclick="event.stopPropagation();window.__ssPickShortcut&amp;&amp;window.__ssPickShortcut('art','guide')">Guide</button><span class="cdd-dot" aria-hidden="true"> · </span><button type="button" class="cdd-ex" onclick="event.stopPropagation();window.__ssPickShortcut&amp;&amp;window.__ssPickShortcut('art','safety')">Safety Alert</button><span class="cdd-dot" aria-hidden="true"> · </span><button type="button" class="cdd-ex" onclick="event.stopPropagation();window.__ssPickShortcut&amp;&amp;window.__ssPickShortcut('art','quickread')">Top 10</button>
+          </div>
+          <button type="button" class="cdd-btn" aria-haspopup="menu" aria-expanded="false" aria-controls="art-filter-menu" onclick="window.__ssOpenFilter&amp;&amp;window.__ssOpenFilter('art-filter')">
+            <span class="cdd-action">Browse research</span>
+            <svg class="cdd-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+        </div>
         <div class="cdd-menu" id="art-filter-menu" role="menu" aria-label="Research"></div>
       </div>
     </div>
@@ -4449,7 +4584,7 @@ window.ssFooterContrib = window.ssFooterContrib || function(e){
     'data-articles.js?v=648dbc65',
     'pairings-data.js?v=804d5a6b',
     'research-cats.js',
-    'app.js?v=c6283bfb',
+    'app.js?v=b1349443',
     'pdf-export.js?v=d8c6c97c',
     'a/manifest.js?v=0324b59d',
     'search-index.js?v=7a5db467',
@@ -4477,6 +4612,7 @@ window.ssFooterContrib = window.ssFooterContrib || function(e){
             toggleDD(window.__ssPendingFilter);
             window.__ssPendingFilter = null;
           }
+          if (typeof window._ssApplyPendingPick === 'function') window._ssApplyPendingPick();
         };
       }
       document.body.appendChild(s);
@@ -4490,6 +4626,15 @@ window.ssFooterContrib = window.ssFooterContrib || function(e){
       toggleDD(id);
       window.__ssPendingFilter = null;
     }
+  };
+  window.__ssPickShortcut = function(kind, val){
+    if (typeof window._ssPickShortcut === 'function') {
+      window._ssPickShortcut(kind, val);
+      return;
+    }
+    if (kind === 'open-pop') window.__ssPendingFilter = 'pop-filter';
+    else window.__ssPendingPick = { kind: kind, val: val };
+    start();
   };
   function onFirst(){ start(); }
   ['pointerdown','keydown','touchstart','focusin'].forEach(function(type){

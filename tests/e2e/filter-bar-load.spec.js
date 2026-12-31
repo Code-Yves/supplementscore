@@ -5,10 +5,12 @@ async function barState(page) {
   return page.evaluate(() => {
     const bar = document.getElementById('sfbar-main');
     const rect = bar ? bar.getBoundingClientRect() : null;
-    const tiles = bar ? [...bar.querySelectorAll('.cdd-btn')].map((btn) => ({
-      label: ((btn.querySelector('.cdd-lbl') || {}).textContent || '').trim(),
-      desc: ((btn.querySelector('.cdd-desc') || {}).textContent || '').trim(),
-      h: Math.round(btn.getBoundingClientRect().height),
+    const tiles = bar ? [...bar.querySelectorAll('.cdd')].map((wrap) => ({
+      label: ((wrap.querySelector('.cdd-lbl') || {}).textContent || '').trim(),
+      desc: ((wrap.querySelector('.cdd-desc') || {}).textContent || '').trim(),
+      action: ((wrap.querySelector('.cdd-action') || {}).textContent || '').trim(),
+      examples: ((wrap.querySelector('.cdd-examples') || {}).textContent || '').replace(/\s+/g, ' ').trim(),
+      h: Math.round((wrap.querySelector('.cdd-card') || wrap).getBoundingClientRect().height),
     })) : [];
     return {
       tiles,
@@ -33,7 +35,13 @@ test.describe('homepage filter bar load', () => {
     for (let i = 0; i < 4; i++) {
       await page.goto('/', { waitUntil: 'domcontentloaded', timeout: 60000 });
       const early = await barState(page);
-      expect(early.tiles.map((tile) => tile.label), 'shell tiles on first paint').toEqual(['Goal', 'Age & Sex', 'Research']);
+      expect(early.tiles.map((tile) => tile.label), 'shell tiles on first paint').toEqual(["What's your goal?", "Who's it for?", 'What do you want to read?']);
+      expect(early.tiles.map((tile) => tile.desc)).toEqual([
+        'Find supplements for your goals.',
+        'Narrow results to your life stage.',
+        'See what the research supports.',
+      ]);
+      expect(early.tiles.map((tile) => tile.action)).toEqual(['Choose a goal', 'Choose a group', 'Browse research']);
       expect(early.height, 'bar has height before scripts finish').toBeGreaterThan(40);
       await waitForBar(page);
       const ready = await barState(page);
@@ -57,7 +65,7 @@ test.describe('homepage filter bar load', () => {
     await page.goto('/', { waitUntil: 'domcontentloaded', timeout: 60000 });
     await waitForBar(page);
     const state = await barState(page);
-    expect(state.tiles.map((tile) => tile.label)).toEqual(['Goal', 'Age & Sex', 'Research']);
+    expect(state.tiles.map((tile) => tile.label)).toEqual(["What's your goal?", "Who's it for?", 'What do you want to read?']);
     expect(state.items).toBeGreaterThan(20);
     expect(errors, errors.join('\n')).toEqual([]);
   });
@@ -138,6 +146,77 @@ test.describe('homepage filter bar load', () => {
         return heading && heading.textContent.indexOf(want) !== -1;
       }, label, { timeout: 20000 });
     }
+    expect(errors, errors.join('\n')).toEqual([]);
+  });
+
+  test('example shortcuts apply the matching filter', async ({ page }) => {
+    const errors = trackConsole(page);
+    await page.goto('/', { waitUntil: 'domcontentloaded', timeout: 60000 });
+    await waitForBar(page);
+    await page.locator('#sfbar-main').scrollIntoViewIfNeeded();
+
+    await page.locator('#cat-filter-wrap .cdd-ex', { hasText: 'Sleep' }).click();
+    await page.waitForFunction(() => {
+      const heading = document.querySelector('#s-content .pop-head-t');
+      return heading && heading.textContent.indexOf('Sleep') !== -1;
+    }, null, { timeout: 20000 });
+
+    await page.locator('#pop-filter-wrap .cdd-ex', { hasText: 'Children' }).click();
+    await page.waitForFunction(() => {
+      const heading = document.querySelector('#s-content .pop-head-t');
+      return heading && /children/i.test(heading.textContent);
+    }, null, { timeout: 20000 });
+
+    await page.locator('#art-filter-wrap .cdd-ex', { hasText: 'Guide' }).click();
+    await page.waitForFunction(() => {
+      const cards = [...document.querySelectorAll('#s-content .article-card')];
+      return cards.length > 0 && cards.every((card) => card.getAttribute('data-category') === 'guide');
+    }, null, { timeout: 20000 });
+
+    const examples = await page.evaluate(() => {
+      return [...document.querySelectorAll('#sfbar-main .cdd-examples')].map((el) => el.textContent.replace(/\s+/g, ' ').trim());
+    });
+    expect(examples).toEqual(['Sleep · Focus · Joints', 'Children · Pregnancy · 65+', 'Guide · Safety Alert · Top 10']);
+    expect(errors, errors.join('\n')).toEqual([]);
+  });
+
+  test('goal menu options keep the approved one-line descriptions', async ({ page }) => {
+    const errors = trackConsole(page);
+    await page.goto('/', { waitUntil: 'domcontentloaded', timeout: 60000 });
+    await waitForBar(page);
+    const blurbs = await page.evaluate(() => {
+      return [...document.querySelectorAll('#cat-filter-menu .cdd-item')].map((item) => ({
+        name: ((item.querySelector('.art-name') || {}).textContent || '').replace(/\s*\(\d+\)\s*$/, '').trim(),
+        blurb: ((item.querySelector('.art-blurb') || {}).textContent || '').trim(),
+      }));
+    });
+    const expected = {
+      Sleep: 'Falling asleep and staying asleep',
+      Focus: 'Memory, attention, and mental clarity',
+      Mood: 'Mood, stress, and anxious feelings',
+      Energy: 'Daytime energy and less fatigue',
+      Performance: 'Strength, muscle, and training output',
+      Heart: 'Blood pressure, lipids, and circulation',
+      Joints: 'Joint comfort, stiffness, and mobility',
+      Gut: 'Digestion, regularity, and gut comfort',
+      Immunity: 'Everyday immune support',
+      'Blood sugar': 'Glucose, insulin, and metabolic health',
+      Weight: 'Appetite and body composition',
+      Skin: 'Skin, hair, and nails',
+      Bone: 'Bone density and skeletal strength',
+      Hormones: 'Hormone balance across life stages',
+      Eyes: 'Vision and eye protection',
+      Liver: 'Liver function and everyday liver support',
+      Inflammation: 'Everyday inflammatory balance',
+      Antioxidant: 'Oxidative stress and cellular defense',
+      Migraine: 'Migraine frequency and headache support',
+      UTI: 'Urinary tract support',
+      Nerves: 'Nerve comfort and neuropathy support',
+      Pregnancy: 'Prenatal support for mother and baby',
+      Kids: 'Doses and safety for children',
+    };
+    expect(blurbs.map((row) => row.name)).toEqual(Object.keys(expected));
+    for (const row of blurbs) expect(row.blurb, row.name).toBe(expected[row.name]);
     expect(errors, errors.join('\n')).toEqual([]);
   });
 
