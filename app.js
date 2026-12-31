@@ -5112,7 +5112,7 @@ function _queueListLoad(message, render){
     if(content.offsetHeight>hold) content.style.minHeight='';
   },LIST_LOAD_MS);
 }
-function setCatFilter(cat){if(!cat){af='az';renderAll();document.querySelectorAll('.sfbtn').forEach(b=>b.className='sfbtn');document.querySelectorAll('.sfbtn')[0].className='sfbtn on-az';return;}_ddLabel('tier-filter','Tier\u2026');_ddLabel('az-filter','A\u2013Z');_ddLabel('pop-filter','Age & Sex');_ddLabel('sx-filter','Symptom');_ddLabel('art-filter','Research');document.querySelectorAll('.sfbtn').forEach(b=>b.className='sfbtn');af='cat';const q=(document.getElementById('srch')||{}).value||'';const rowLimit=20;let items=S.filter(s=>s.tag.toLowerCase().includes(cat.toLowerCase())&&match(s,q));items.sort((a,b)=>calcScore(b)-calcScore(a));const hasMore=items.length>20&&!q;const m=CAT_META[cat]||{};const banner=items.length?_filterBanner('Best for '+escHtml(_catLabel(cat)),items.length+' supplement'+(items.length===1?'':'s'),m.desc||'Supplements grouped by their primary benefit area.',m.icon||'<circle cx="12" cy="12" r="10"/>'):'';let html=`<div class="tier-sec">${banner}<div class="scards">${items.map((s,i)=>renderCard(s,hasMore&&i>=rowLimit?' tier-hidden':'')).join('')}</div>${hasMore?_loadMoreBtn('cat',items.length,rowLimit):''}</div>`;document.getElementById('s-content').innerHTML=items.length?html:'<div class="empty">No supplements found for this category.</div>';document.querySelectorAll('.sfbtn').forEach(b=>b.className='sfbtn');const content=document.getElementById('s-content');if(content){const stickyH=document.querySelector('.sticky-bar');const offset=stickyH?stickyH.getBoundingClientRect().bottom+12:128;const top=content.getBoundingClientRect().top+window.pageYOffset-offset;_scrollListAfterLoad(top);}}
+function setCatFilter(cat){if(!cat){af='az';renderAll();document.querySelectorAll('.sfbtn').forEach(b=>b.className='sfbtn');document.querySelectorAll('.sfbtn')[0].className='sfbtn on-az';return;}if(typeof _resolveGoal==='function'){var _g=_resolveGoal(cat);if(_g){_catPick(_g.id,true);return;}}_ddLabel('tier-filter','Tier\u2026');_ddLabel('az-filter','A\u2013Z');_ddLabel('pop-filter','Age & Sex');_ddLabel('art-filter','Research');document.querySelectorAll('.sfbtn').forEach(b=>b.className='sfbtn');af='cat';const q=(document.getElementById('srch')||{}).value||'';const rowLimit=20;let items=S.filter(s=>s.tag.toLowerCase().includes(cat.toLowerCase())&&match(s,q));items.sort((a,b)=>calcScore(b)-calcScore(a));const hasMore=items.length>20&&!q;const m=CAT_META[cat]||{};const banner=items.length?_filterBanner('Best for '+escHtml(_catLabel(cat)),items.length+' supplement'+(items.length===1?'':'s'),m.desc||'Supplements grouped by their primary benefit area.',m.icon||'<circle cx="12" cy="12" r="10"/>'):'';let html=`<div class="tier-sec">${banner}<div class="scards">${items.map((s,i)=>renderCard(s,hasMore&&i>=rowLimit?' tier-hidden':'')).join('')}</div>${hasMore?_loadMoreBtn('cat',items.length,rowLimit):''}</div>`;document.getElementById('s-content').innerHTML=items.length?html:'<div class="empty">No supplements found for this category.</div>';document.querySelectorAll('.sfbtn').forEach(b=>b.className='sfbtn');const content=document.getElementById('s-content');if(content){const stickyH=document.querySelector('.sticky-bar');const offset=stickyH?stickyH.getBoundingClientRect().bottom+12:128;const top=content.getBoundingClientRect().top+window.pageYOffset-offset;_scrollListAfterLoad(top);}}
 var _initialLoad=true;
 function setFilter(id,el){_ddLabel('cat-filter','Helps With');_ddLabel('az-filter','A\u2013Z');_ddLabel('tier-filter','Tier\u2026');_ddLabel('pop-filter','Age & Sex');_ddLabel('art-filter','Research');_ddActive(null);af=id;document.querySelectorAll('.sfbtn').forEach(b=>b.className='sfbtn');if(el)el.className=`sfbtn on-${id}`;renderAll();if(_initialLoad){_initialLoad=false;return;}const content=document.getElementById('s-content');if(content){const stickyH=document.querySelector('.sticky-bar');const offset=stickyH?stickyH.offsetHeight+76:120;const top=content.getBoundingClientRect().top+window.pageYOffset-offset;window.scrollTo({top:top,behavior:'smooth'});}}
 function setAzFilter(val){if(!val)return;document.querySelectorAll('.sfbtn').forEach(b=>b.className='sfbtn');_ddLabel('cat-filter','Helps With');_ddLabel('tier-filter','Tier\u2026');_ddLabel('pop-filter','Age & Sex');_ddLabel('art-filter','Research');if(val==='all'){af='az';renderAll();}else{af='azpair';const letters=val.split('');const q=(document.getElementById('srch')||{}).value||'';let items=S.filter(s=>{const c=s.n.charAt(0).toUpperCase();return(c===letters[0]||c===letters[1])&&match(s,q);}).sort((a,b)=>a.n.localeCompare(b.n));const groups={};items.forEach(s=>{const l=s.n.charAt(0).toUpperCase();if(!groups[l])groups[l]=[];groups[l].push(s);});let html='';Object.keys(groups).sort().forEach(letter=>{const grp=groups[letter];html+=`<div class="az-letter-heading">${letter} <span style="font-size:12px;font-weight:400;color:var(--color-text-tertiary)">${grp.length}</span></div><div class="tier-sec"><div class="scards">${grp.map(s=>renderCard(s,'')).join('')}</div></div>`;});document.getElementById('s-content').innerHTML=html||'<div class="empty">No supplements found.</div>';}const content=document.getElementById('s-content');if(content){const stickyH=document.querySelector('.sticky-bar');const offset=stickyH?stickyH.offsetHeight+76:120;const top=content.getBoundingClientRect().top+window.pageYOffset-offset;window.scrollTo({top:top,behavior:'smooth'});}}
@@ -5197,16 +5197,26 @@ var _DD_ICONS={
   // 2026-05-21 — fourth filter pill: Articles. Icon mirrors the "article" / chat-bubble glyph used on the Research page header so the visual vocabulary matches.
   'art-filter':'<svg class="cdd-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h13a3 3 0 013 3v10a3 3 0 01-3 3H8l-4 3z"/><line x1="8" y1="9" x2="16" y2="9"/><line x1="8" y1="13" x2="13" y2="13"/></svg>'
 };
-function _dd(id,label,opts,onSelect){
+function _dd(id,label,desc,opts,onSelect){
   const icoHtml=_DD_ICONS[id]||'';
   const safe=String(label).replace(/"/g,'&quot;');
   return`<div class="cdd" id="${id}-wrap">
-    <button type="button" class="cdd-btn" aria-haspopup="menu" aria-expanded="false" aria-controls="${id}-menu" onclick="toggleDD('${id}')">${icoHtml}<span class="cdd-lbl">${label}</span><svg class="cdd-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button type="button" class="cdd-btn" aria-haspopup="menu" aria-expanded="false" aria-controls="${id}-menu" onclick="toggleDD('${id}')">${icoHtml}<span class="cdd-copy"><span class="cdd-lbl">${label}</span><span class="cdd-desc">${desc||''}</span></span><svg class="cdd-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     <div class="cdd-menu" id="${id}-menu" role="menu" aria-label="${safe}">${opts.map(o=>`<div class="cdd-item" role="menuitem" tabindex="-1" data-val="${o.val}" onclick="${onSelect}('${o.val}');closeDD('${id}')">${o.label}</div>`).join('')}</div>
   </div>`;
 }
+
 function _cddPark(){}
 function _cddUnpark(){}
+function _cddFit(menu,wrap){
+  if(!menu||!wrap||window.innerWidth<=600)return;
+  menu.style.left='';
+  menu.style.right='';
+  var rect=menu.getBoundingClientRect();
+  if(rect.right>window.innerWidth-8){menu.style.left='auto';menu.style.right='0';}
+  rect=menu.getBoundingClientRect();
+  if(rect.left<8){menu.style.left='0';menu.style.right='auto';}
+}
 function toggleDD(id){
   const m=document.getElementById(id+'-menu');
   if(!m)return;
@@ -5221,6 +5231,7 @@ function toggleDD(id){
   if(btn)btn.setAttribute('aria-expanded',open?'true':'false');
   if(open){
     _cddPark(m,wrap);
+    _cddFit(m,wrap);
     /* Leave every option unfocused. Focusing the first item painted
        Performance (and the first row of every other menu) as if it were
        already chosen. Arrow keys still move into the list from here. */
@@ -5277,75 +5288,173 @@ document.addEventListener('touchend',_closeCddOutside,{passive:true});
    paints that segment teal on the way back. Close menus on restore.
    A real selection (.on) stays. */
 window.addEventListener('pageshow',function(e){if(!e.persisted)return;document.querySelectorAll('.cdd-menu.open').forEach(m=>{m.classList.remove('open');var wrap=m._cddHome||m.parentElement;if(wrap&&wrap.classList)wrap.classList.remove('cdd-open');_cddUnpark(m);});if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();});
-function initAllTab(){if(_allTabInit)return;const sfbar=document.getElementById('sfbar-main');if(!sfbar)return;_allTabInit=true;const tierCounts=TIERS.map(t=>({...t,count:t.id==='t3'?S.filter(s=>s.tr).length:S.filter(s=>eTier(s)===t.id).length}));const azOpts=[{val:'all',label:'All A\u2013Z ('+S.length+')'}].concat(AZ_PAIRS.map(p=>{const count=S.filter(s=>{const c=s.n.charAt(0).toUpperCase();return c===p[0]||c===p[1];}).length;return{val:p[0]+p[1],label:p[0]+' & '+p[1]+' ('+count+')'};}));const trCount=S.filter(s=>s.tr).length;
-/* 2026-05-21 \u2014 Goal + Symptom dropdowns now show a per-option supplement
-   count beneath the label, matching the Age & Sex dropdown's two-line item
-   layout (.pop-lbl + .pop-ct). Counts use the SAME filter predicates as the
-   pick handlers (setCatFilter / _sxPick) so the dropdown number always
-   matches what the user sees after picking the option. */
-const _ddCount=(n)=>'<span class="pop-ct">'+n+' supplement'+(n===1?'':'s')+'</span>';
-const _catCount=(c)=>S.filter(s=>(s.tag||'').toLowerCase().includes(c.toLowerCase())).length;
-/* Round-12: condition/symptom filters were listing every keyword match (140+ for
-   Cardiovascular, 100+ for Memory/Blood sugar). Cap to the top, well-evidenced
-   supplements (composite score ≥ 65) so both the dropdown counts and the results
-   show the strongest options, not the long tail. Floor inlined in _sxCount + _sxPick. */
-const _sxCount=(v)=>{const ks=(typeof SX_KEYWORDS!=='undefined'&&SX_KEYWORDS[v])||[];if(!ks.length)return 0;return S.filter(s=>{if(s.t==='t4')return false;if(typeof calcScore==='function'&&calcScore(s)<65)return false;const hay=((s.tag||'')+' '+(s.desc||'')).toLowerCase();return ks.some(k=>hay.indexOf(k)!==-1);}).length;};
-const catOpts=CATS.map(c=>{const n=_catCount(c);return{val:c,label:'<span class="pop-lbl">'+_catLabel(c)+'</span>'+_ddCount(n)};});
-const popOpts=Object.entries(POPULATIONS).map(([k,p])=>({val:k,label:'<span class="pop-lbl">'+p.label+'</span><span class="pop-ct">'+p.supps.length+' supplement'+(p.supps.length>1?'s':'')+'</span>'}));const unpCount=S.filter(s=>eTier(s)==='t3').length;const tr=tierCounts.find(x=>x.id==='t3');const tierOpts=[{val:'t3',label:'Trending ('+(tr?tr.count:0)+')'}];['t1','t2','t4'].forEach(id=>{const t=tierCounts.find(x=>x.id===id);if(t)tierOpts.push({val:t.id,label:t.badge+' ('+t.count+')'});});tierOpts.splice(3,0,{val:'unproven',label:'Unproven ('+unpCount+')'});
-/* Symptom options now wrap the user-facing label in .pop-lbl and append a
-   .pop-ct count line. Keeping the val keys identical to before so
-   _sxPick(val) and SX_KEYWORDS / SX_LABELS lookups all still resolve. */
-var _sxItems=[
-  ['Anxiety','Anxiety'],
-  ['Mood','Mood'],
-  ['Cognition','Focus'],
-  ['Cardio','Heart'],
-  ['Glucose','Blood sugar'],
-  ['Joint','Joints'],
-  ['Gut','Gut'],
-  ['Skin','Skin'],
-  ['Energy','Energy'],
-  ['Performance','Performance'],
-  ['Bone','Bone'],
-  ['Hormone','Hormones'],
-  ['Eye','Eyes'],
-  ['Pregnancy','Pregnancy'],
-  ['Kids','Kids']
+/* Merged Goal menu. Each option is the union of the old Goal tag match
+   and the old Symptom keyword match, so counts stay accurate and old
+   names still resolve through GOAL_ALIASES. */
+var FILTER_GOALS=[
+  {id:'sleep',label:'Sleep',blurb:'Falling asleep and staying asleep',tags:['Sleep'],keywords:['sleep','insomnia']},
+  {id:'focus',label:'Focus',blurb:'Memory, attention, and mental clarity',tags:['Cognition'],keywords:['cognit','memory','focus','nootropic','attention','brain']},
+  {id:'mood',label:'Mood',blurb:'Mood, stress, and anxious feelings',tags:['Mood'],keywords:['mood','depress','antidepres','anxiety','stress','adapt']},
+  {id:'energy',label:'Energy',blurb:'Daytime energy and less fatigue',tags:['Energy'],keywords:['energy','fatigu','endurance','stamina','vitality']},
+  {id:'performance',label:'Performance',blurb:'Strength, muscle, and training output',tags:['Performance'],keywords:['performance','muscle','strength','recovery','sarcopen','hypertroph']},
+  {id:'heart',label:'Heart',blurb:'Blood pressure, lipids, and circulation',tags:['Cardiovascular'],keywords:['cardiov','heart','blood pressure','cholesterol','lipid']},
+  {id:'joints',label:'Joints',blurb:'Joint comfort, stiffness, and mobility',tags:['Joint'],keywords:['joint','pain','arthri','inflamm']},
+  {id:'gut',label:'Gut',blurb:'Digestion, regularity, and gut comfort',tags:['Gut'],keywords:['gut','digest','probiotic','ibs','prebiot','fiber','fibre']},
+  {id:'immunity',label:'Immunity',blurb:'Everyday immune support',tags:['Immunity'],keywords:['immun','cold','flu','antiviral']},
+  {id:'blood-sugar',label:'Blood sugar',blurb:'Glucose, insulin, and metabolic health',tags:['Metabolic'],keywords:['glucose','insulin','metabolic','diabet','a1c']},
+  {id:'weight',label:'Weight',blurb:'Appetite and body composition',tags:['Weight'],keywords:[]},
+  {id:'skin',label:'Skin',blurb:'Skin, hair, and nails',tags:['Skin'],keywords:['skin','hair','nail','collag','derma']},
+  {id:'bone',label:'Bone',blurb:'Bone density and skeletal strength',tags:['Bone'],keywords:['bone','osteo','fracture','calcium']},
+  {id:'hormones',label:'Hormones',blurb:'Hormone balance across life stages',tags:['Hormonal'],keywords:['hormonal','testosterone','estrogen','menopau','pms','menstru','thyroid']},
+  {id:'eyes',label:'Eyes',blurb:'Vision and eye protection',tags:['Eye health'],keywords:['eye','vision','macular','retina']},
+  {id:'liver',label:'Liver',blurb:'Liver function and everyday liver support',tags:['Liver'],keywords:['liver','hepatic','detox','nafld']},
+  {id:'inflammation',label:'Inflammation',blurb:'Everyday inflammatory balance',tags:['Inflammation'],keywords:[]},
+  {id:'antioxidant',label:'Antioxidant',blurb:'Oxidative stress and cellular defense',tags:['Antioxidant'],keywords:[]},
+  {id:'migraine',label:'Migraine',blurb:'Migraine frequency and headache support',tags:['Migraine'],keywords:[]},
+  {id:'uti',label:'UTI',blurb:'Urinary tract support',tags:['UTI'],keywords:[]},
+  {id:'nerves',label:'Nerves',blurb:'Nerve comfort and neuropathy support',tags:['Neuropathy'],keywords:[]},
+  {id:'pregnancy',label:'Pregnancy',blurb:'Prenatal support for mother and baby',tags:['Pregnancy'],keywords:['pregnan','prenatal','fetal','fertili','reproduct']},
+  {id:'kids',label:'Kids',blurb:'Doses and safety for children',tags:[],keywords:['kid','child','pediatric','infant']}
 ];
-var sxOpts=_sxItems.map(function(it){var n=_sxCount(it[0]);return{val:it[0],label:'<span class="pop-lbl">'+it[1]+'</span>'+_ddCount(n)};});
-// "Filter by:" inline label — anchors the row left so the filter chips read
-// as a coherent group. The legacy Sort dropdown was removed; default sort
-// (by composite score) is applied at render time and not user-configurable.
-// 2026-05-21 — fourth pill added: Articles. Categories mirror the existing
-// research-view category dropdown (#rs-cat-dd) so users see the same taxonomy
-// in both places. Picking a category calls _artPick(), which swaps #s-content
-// for an article-card list (instead of the supplements list). Choosing any of
-// the other three filters restores the supplements list via their existing
-// renderAll() / setPopFilter / set*Filter paths.
-//
-// Counts come from the actual rendered .article-card[data-category] nodes
-// in #research-list-view, so they stay in sync as articles are added/removed
-// without anyone having to remember to update a hardcoded list here.
-var _artCardEls = document.querySelectorAll('#research-list-view .article-card');
-var _artCounts = {all: _artCardEls.length};
-_artCardEls.forEach(function(c){
-  var cat = (c.getAttribute('data-category') || '').trim();
-  if (!cat) return;
-  _artCounts[cat] = (_artCounts[cat] || 0) + 1;
-});
-function _artItemHtml(id){
-  var meta = (window.SS_RESEARCH_CATS || {})[id] || {};
-  var label = meta.label || id;
-  var n = _artCounts[id] || 0;
-  var name = n ? label + ' (' + n + ')' : label;
-  var blurb = meta.blurb || '';
-  return '<span class="art-name">' + escHtml(name) + '</span>' +
-    (blurb ? '<span class="art-blurb">' + escHtml(blurb) + '</span>' : '');
+var GOAL_ALIASES={
+  sleep:'sleep',insomnia:'sleep','poor sleep':'sleep',
+  cognition:'focus',focus:'focus',
+  mood:'mood',anxiety:'mood',stress:'mood',
+  energy:'energy',fatigue:'energy',
+  performance:'performance',
+  cardiovascular:'heart',cardio:'heart',heart:'heart',
+  joint:'joints',joints:'joints','joint pain':'joints',
+  gut:'gut',digestion:'gut',bloating:'gut',
+  immunity:'immunity',
+  metabolic:'blood-sugar',glucose:'blood-sugar','blood sugar':'blood-sugar',
+  weight:'weight',
+  skin:'skin',
+  bone:'bone',
+  hormonal:'hormones',hormone:'hormones',hormones:'hormones',
+  'eye health':'eyes',eye:'eyes',eyes:'eyes',
+  liver:'liver',
+  inflammation:'inflammation',
+  antioxidant:'antioxidant',
+  migraine:'migraine',
+  uti:'uti',
+  neuropathy:'nerves',nerves:'nerves',
+  pregnancy:'pregnancy',
+  kids:'kids'
+};
+function _goalById(id){
+  for(var i=0;i<FILTER_GOALS.length;i++){if(FILTER_GOALS[i].id===id)return FILTER_GOALS[i];}
+  return null;
 }
-var artOpts=['quickread','guide','breakthrough','kids','myth','safety','condition','stack'].map(function(id){
-  return {val:id, label:_artItemHtml(id)};
+function _resolveGoal(raw){
+  if(!raw)return null;
+  var key=String(raw).trim().toLowerCase().replace(/[_+]/g,' ').replace(/\s+/g,' ');
+  var id=GOAL_ALIASES[key]||GOAL_ALIASES[key.replace(/-/g,' ')]||null;
+  if(!id && _goalById(key)) id=key;
+  return id?_goalById(id):null;
+}
+function _goalMatch(s,g){
+  var tag=(s.tag||'').toLowerCase();
+  if(g.tags&&g.tags.some(function(t){return tag.indexOf(String(t).toLowerCase())!==-1;}))return true;
+  if(g.keywords&&g.keywords.length){
+    if(s.t==='t4')return false;
+    if(typeof calcScore==='function'&&calcScore(s)<65)return false;
+    var hay=(tag+' '+(s.desc||'')).toLowerCase();
+    return g.keywords.some(function(k){return hay.indexOf(k)!==-1;});
+  }
+  return false;
+}
+function _goalItems(id){
+  var g=_goalById(id);
+  if(!g||typeof S==='undefined')return [];
+  return S.filter(function(s){return _goalMatch(s,g);});
+}
+function _ddItemHtml(name,count,blurb){
+  var title=count?name+' ('+count+')':name;
+  return '<span class="art-name">'+escHtml(title)+'</span>'+(blurb?'<span class="art-blurb">'+escHtml(blurb)+'</span>':'');
+}
+function _popMenuLabel(p){
+  return String(p.label||'').replace(/\s*\(([^)]+)\)\s*$/,' $1').replace(/\s+/g,' ').trim();
+}
+function _popBlurb(key){
+  return ({
+    infant_toddler:'Ages 0–3',
+    children:'Ages 4–12',
+    teens:'Ages 13–17',
+    men_adult:'Ages 18–49',
+    women_adult:'Ages 18–49',
+    men_50_64:'Ages 50–64',
+    women_50_64:'Ages 50–64',
+    pregnant:'Prenatal support',
+    breastfeeding:'Nursing support',
+    perimenopause:'Menopause transition',
+    senior_men:'Ages 65+',
+    senior_women:'Ages 65+'
+  })[key]||'';
+}
+function _applyFilterFromUrl(){
+  var params=new URLSearchParams(location.search||'');
+  var raw=params.get('goal')||params.get('sx')||params.get('filter')||params.get('symptom')||params.get('pop')||'';
+  var hash=(location.hash||'').replace(/^#/,'');
+  if(!raw && hash){
+    var m=hash.match(/^(?:goal|sx|filter|symptom|pop)=(.+)$/i);
+    if(m) raw=decodeURIComponent(m[1].replace(/\+/g,' '));
+    else {
+      var head=hash.split('?')[0];
+      if(!/^(research|about|profile|supplements|article-\d+|ss-popular-h)$/i.test(head)) raw=decodeURIComponent(head.replace(/\+/g,' '));
+    }
+  }
+  if(!raw)return;
+  var g=_resolveGoal(raw);
+  if(g){_catPick(g.id,true);return;}
+  if(typeof POPULATIONS!=='undefined'&&POPULATIONS[raw]){_popPick(raw,true);return;}
+  var popKey=Object.keys(POPULATIONS||{}).find(function(k){return String(POPULATIONS[k].label).toLowerCase()===String(raw).toLowerCase()||_popMenuLabel(POPULATIONS[k]).toLowerCase()===String(raw).toLowerCase();});
+  if(popKey)_popPick(popKey,true);
+}
+function initAllTab(){
+  if(_allTabInit)return;
+  const sfbar=document.getElementById('sfbar-main');
+  if(!sfbar)return;
+  if(typeof S==='undefined'||!S||!S.length)return;
+  _allTabInit=true;
+  var catOpts=FILTER_GOALS.map(function(g){
+    var n=_goalItems(g.id).length;
+    return {val:g.id,label:_ddItemHtml(g.label,n,g.blurb)};
+  });
+  var popOpts=Object.entries(POPULATIONS).map(function(entry){
+    var k=entry[0],p=entry[1];
+    return {val:k,label:_ddItemHtml(_popMenuLabel(p),p.supps.length,_popBlurb(k))};
+  });
+  var _artCardEls=document.querySelectorAll('#research-list-view .article-card');
+  var _artCounts={all:_artCardEls.length};
+  _artCardEls.forEach(function(c){
+    var cat=(c.getAttribute('data-category')||'').trim();
+    if(!cat)return;
+    _artCounts[cat]=(_artCounts[cat]||0)+1;
+  });
+  window._artCounts=_artCounts;
+  function _artItemHtml(id){
+    var meta=(window.SS_RESEARCH_CATS||{})[id]||{};
+    var label=meta.label||id;
+    var n=_artCounts[id]||0;
+    return _ddItemHtml(label,n,meta.blurb||'');
+  }
+  var artOpts=['quickread','guide','breakthrough','kids','myth','safety','condition','stack'].map(function(id){
+    return {val:id,label:_artItemHtml(id)};
+  });
+  sfbar.innerHTML=_dd('cat-filter','Goal','Sleep, focus, joints, mood',catOpts,'_catPick')+_dd('pop-filter','Age & Sex','Kids, adults, 50+, pregnancy',popOpts,'_popPick')+_dd('art-filter','Research','Guides, top 10 lists, safety alerts',artOpts,'_artPick');
+  _catPick('__trending__');
+  _ddLabel('cat-filter','Goal');
+  _ddActive(null);
+  _initialLoad=false;
+  _applyFilterFromUrl();
+  if(window.__ssPendingFilter&&typeof toggleDD==='function'){
+    toggleDD(window.__ssPendingFilter);
+    window.__ssPendingFilter=null;
+  }
+}
+window.addEventListener('hashchange',function(){
+  if(typeof _allTabInit!=='undefined'&&_allTabInit)_applyFilterFromUrl();
 });
-sfbar.innerHTML=_dd('cat-filter','Goal',catOpts,'_catPick')+_dd('pop-filter','Age & Sex',popOpts,'_popPick')+_dd('sx-filter','Symptom',sxOpts,'_sxPick')+_dd('art-filter','Research',artOpts,'_artPick');_catPick('__trending__');_ddLabel('cat-filter','Goal');_ddActive(null);_initialLoad=false;}
 var SX_KEYWORDS = {
   Sleep:['sleep','insomnia'],
   Anxiety:['anxiety','stress','adapt'],
@@ -5396,51 +5505,18 @@ var SX_META = {
   Pregnancy:{desc:'Evidence-graded supplements for fetal development, maternal nutrient status, and fertility. Always coordinate with an OB or reproductive endocrinologist before starting anything new — some common supplements are contraindicated.',icon:'<circle cx="12" cy="5" r="3"/><path d="M8 22v-7c0-3 2-5 4-5s4 2 4 5v7"/><circle cx="15" cy="15" r="3"/>'},
   Kids:{desc:'Supplements with pediatric safety data and dosing — covers common childhood deficiencies (iron, vitamin D), growth support, and developmental nutrients. Always consult a pediatrician before supplementing children.',icon:'<circle cx="12" cy="9" r="3.5"/><path d="M5 21v-2a7 7 0 0114 0v2"/>'}
 };
-function _sxPick(v, quiet){
-  if(!quiet){
-    var label0=SX_LABELS[v]||v;
-    _ddLabel('sx-filter',label0);_ddActive('sx-filter');
-    _ddLabel('cat-filter','Goal');_ddLabel('pop-filter','Age & Sex');_ddLabel('art-filter','Research');
-    _queueListLoad('Retrieving supplements for '+label0+'...', function(){ _sxPick(v, true); });
-    return;
-  }
-  var keys=SX_KEYWORDS[v]||[];var label=SX_LABELS[v]||v;
-  _ddLabel('sx-filter',label);_ddActive('sx-filter');
-  _ddLabel('cat-filter','Goal');_ddLabel('pop-filter','Age & Sex');_ddLabel('art-filter','Research');
-  document.querySelectorAll('.sfbtn').forEach(function(b){b.className='sfbtn';});
-  af='sx';
-  var items=S.filter(function(s){
-    if(s.t==='t4')return false;
-    if(typeof calcScore==='function'&&calcScore(s)<65)return false; /* Round-12: top-scoring only (≥65) — keep counts (_sxCount) and results in sync */
-    var hay=((s.tag||'')+' '+(s.desc||'')).toLowerCase();
-    return keys.some(function(k){return hay.indexOf(k)!==-1;});
-  }).map(function(s){return Object.assign({},s,{_sc:calcScore(s)});})
-    .sort(function(a,b){return b._sc-a._sc;});
-  var rowLimit=20;var hasMore=items.length>rowLimit;
-  var m=(typeof SX_META!=='undefined'&&SX_META[v])||{};
-  var icon=m.icon||'<circle cx="12" cy="12" r="10"/>';
-  var defaultDesc='Filtered to supplements with evidence for this symptom or goal. Use as a research starting point — talk to a clinician before changing your regimen.';
-  var banner=_filterBanner('For '+escHtml(label),
-    items.length+' supplement'+(items.length===1?'':'s'),
-    m.desc||defaultDesc,
-    icon);
-  var html=items.length
-    ? '<div class="tier-sec">'+banner+'<div class="scards">'+items.map(function(s,i){return renderCard(s,hasMore&&i>=rowLimit?' tier-hidden':'');}).join('')+'</div>'+(hasMore?_loadMoreBtn('sx',items.length,rowLimit):'')+'</div>'
-    : '<div class="empty">No supplements matched this symptom.</div>';
-  document.getElementById('s-content').innerHTML=html;
-  var content=document.getElementById('s-content');
-  if(content){var stickyH=document.querySelector('.sticky-bar');var offset=stickyH?stickyH.getBoundingClientRect().bottom+12:128;var top=content.getBoundingClientRect().top+window.pageYOffset-offset;_scrollListAfterLoad(top);}
-}
+function _sxPick(v, quiet){ _catPick(v, quiet); }
 function _tierPick(v){_ddLabel('tier-filter',v==='unproven'?'Unproven':(TIERS.find(x=>x.id===v)||{}).badge||'Tier');document.querySelectorAll('.sfbtn').forEach(b=>b.className='sfbtn');_ddLabel('cat-filter','Goal');_ddLabel('az-filter','A\u2013Z');_ddLabel('pop-filter','Age & Sex');_ddLabel('art-filter','Research');_ddActive('tier-filter');af=v;renderAll();if(_initialLoad){_initialLoad=false;return;}const content=document.getElementById('s-content');if(content){const stickyH=document.querySelector('.sticky-bar');const offset=stickyH?stickyH.offsetHeight+76:120;const top=content.getBoundingClientRect().top+window.pageYOffset-offset;window.scrollTo({top:top,behavior:'smooth'});}}
 function _azPick(v){_ddLabel('az-filter',v==='all'?'All A\u2013Z':v.charAt(0)+' & '+v.charAt(1));_ddActive(v==='all'?null:'az-filter');setAzFilter(v);}
 function _catPick(v, quiet){
   if(v!=='__trending__' && !quiet){
-    _ddLabel('cat-filter', _catLabel(v));
+    var g0=_resolveGoal(v);
+    var label0=g0?g0.label:(_catLabel(v)||v);
+    _ddLabel('cat-filter', label0);
     _ddActive('cat-filter');
     _ddLabel('pop-filter','Age & Sex');
-    _ddLabel('sx-filter','Symptom');
     _ddLabel('art-filter','Research');
-    _queueListLoad('Retrieving supplements best for '+_catLabel(v)+'...', function(){ _catPick(v, true); });
+    _queueListLoad('Retrieving supplements best for '+label0+'...', function(){ _catPick(g0?g0.id:v, true); });
     return;
   }
   if(v==='__trending__'){
@@ -5456,9 +5532,23 @@ function _catPick(v, quiet){
     document.getElementById('s-content').innerHTML=items.length?`<div class="tier-sec">${banner}<div class="scards">${items.map((s,i)=>renderCard(s,hasMore&&i>=rowLimit?' tier-hidden':'')).join('')}</div>${hasMore?_loadMoreBtn('t3',items.length,rowLimit,10):''}</div>`:'<div class="empty">No trending supplements found.</div>';
     return;
   }
-  _ddLabel('cat-filter',_catLabel(v));_ddActive('cat-filter');setCatFilter(v);
+  var g=_resolveGoal(v);
+  if(!g){setCatFilter(v);return;}
+  _ddLabel('cat-filter',g.label);_ddActive('cat-filter');
+  _ddLabel('pop-filter','Age & Sex');_ddLabel('art-filter','Research');
+  document.querySelectorAll('.sfbtn').forEach(b=>b.className='sfbtn');
+  af='cat';
+  var q=(document.getElementById('srch')||{}).value||'';
+  var items=_goalItems(g.id).filter(function(s){return match(s,q);}).sort(function(a,b){return calcScore(b)-calcScore(a);});
+  var rowLimit=20;var hasMore=items.length>20&&!q;
+  var meta=CAT_META[g.tags&&g.tags[0]]||CAT_META[g.label]||{};
+  var banner=items.length?_filterBanner('Best for '+escHtml(g.label),items.length+' supplement'+(items.length===1?'':'s'),meta.desc||g.blurb||'Supplements grouped by their primary benefit area.',meta.icon||'<circle cx="12" cy="12" r="10"/>'):'';
+  var html=items.length?('<div class="tier-sec">'+banner+'<div class="scards">'+items.map(function(s,i){return renderCard(s,hasMore&&i>=rowLimit?' tier-hidden':'');}).join('')+'</div>'+(hasMore?_loadMoreBtn('cat',items.length,rowLimit):'')+'</div>'):'<div class="empty">No supplements found for this category.</div>';
+  document.getElementById('s-content').innerHTML=html;
+  var content=document.getElementById('s-content');
+  if(content){var stickyH=document.querySelector('.sticky-bar');var offset=stickyH?stickyH.getBoundingClientRect().bottom+12:128;var top=content.getBoundingClientRect().top+window.pageYOffset-offset;if(!_initialLoad)_scrollListAfterLoad(top);}
 }
-function _popPick(v, quiet){const p=POPULATIONS[v];if(!p)return;if(!quiet){_ddLabel('pop-filter',p.label);_ddActive('pop-filter');_ddLabel('cat-filter','Goal');_ddLabel('sx-filter','Symptom');_ddLabel('art-filter','Research');_queueListLoad('Retrieving supplements for '+String(p.label).toLowerCase()+'...', function(){ _popPick(v, true); });return;}_ddLabel('pop-filter',p.label);_ddActive('pop-filter');setPopFilter(v);}
+function _popPick(v, quiet){const p=POPULATIONS[v];if(!p)return;var shown=_popMenuLabel(p);if(!quiet){_ddLabel('pop-filter',shown);_ddActive('pop-filter');_ddLabel('cat-filter','Goal');_ddLabel('art-filter','Research');_queueListLoad('Retrieving supplements for '+String(shown).toLowerCase()+'...', function(){ _popPick(v, true); });return;}_ddLabel('pop-filter',shown);_ddActive('pop-filter');setPopFilter(v);}
 /* 2026-05-21 — Articles pill picker.
    Swaps #s-content (the supplements list) for an article-card list filtered to
    the chosen category, OR shows all articles when 'all' is picked. Article
@@ -5476,8 +5566,7 @@ function _artPick(v, quiet){
     var artName=artMeta.label||'Research';
     _ddLabel('cat-filter','Goal');
     _ddLabel('pop-filter','Age & Sex');
-    _ddLabel('sx-filter','Symptom');
-    _ddLabel('art-filter','Research');
+        _ddLabel('art-filter','Research');
     document.querySelectorAll('.sfbtn').forEach(function(b){b.className='sfbtn';});
     _ddActive('art-filter');
     _queueListLoad('Retrieving '+artName+'...', function(){ _artPick(v, true); });
@@ -5497,8 +5586,7 @@ function _artPick(v, quiet){
      filter; the list heading carries the category (lbl). */
   _ddLabel('cat-filter','Goal');
   _ddLabel('pop-filter','Age & Sex');
-  _ddLabel('sx-filter','Symptom');
-  _ddLabel('art-filter','Research');
+    _ddLabel('art-filter','Research');
   document.querySelectorAll('.sfbtn').forEach(b=>b.className='sfbtn');
   _ddActive('art-filter');
   af='art';
@@ -5561,7 +5649,7 @@ function _artPick(v, quiet){
     if(!_initialLoad)_scrollListAfterLoad(top);
   }
 }
-function setPopFilter(key){const p=POPULATIONS[key];if(!p)return;_ddLabel('cat-filter','Goal');_ddLabel('sx-filter','Symptom');_ddLabel('art-filter','Research');_ddLabel('tier-filter','Tier\u2026');_ddLabel('az-filter','A\u2013Z');document.querySelectorAll('.sfbtn').forEach(b=>b.className='sfbtn');af='pop';const q=(document.getElementById('srch')||{}).value||'';const rowLimit=20;const wanted=new Set(p.supps);let items=S.filter(s=>wanted.has(s.n)&&match(s,q));items.sort((a,b)=>calcScore(b)-calcScore(a));const hasMore=items.length>20&&!q;const m=POP_META[key]||{};const banner=_filterBanner('For '+escHtml(p.label),items.length+' supplement'+(items.length===1?'':'s'),m.desc||'Supplements selected for this group based on clinical relevance and safety. Always consult a clinician for personalised guidance.',m.icon||'<circle cx="12" cy="12" r="10"/>');const html=items.length?`<div class="tier-sec">${banner}<div class="scards">${items.map((s,i)=>renderCard(s,hasMore&&i>=rowLimit?' tier-hidden':'')).join('')}</div>${hasMore?_loadMoreBtn('pop',items.length,rowLimit):''}</div>`:'<div class="empty">No supplements found for this group.</div>';document.getElementById('s-content').innerHTML=html;const content=document.getElementById('s-content');if(content){const stickyH=document.querySelector('.sticky-bar');const offset=stickyH?stickyH.getBoundingClientRect().bottom+12:128;const top=content.getBoundingClientRect().top+window.pageYOffset-offset;_scrollListAfterLoad(top);}}
+function setPopFilter(key){const p=POPULATIONS[key];if(!p)return;_ddLabel('cat-filter','Goal');_ddLabel('art-filter','Research');_ddLabel('tier-filter','Tier\u2026');_ddLabel('az-filter','A\u2013Z');document.querySelectorAll('.sfbtn').forEach(b=>b.className='sfbtn');af='pop';const q=(document.getElementById('srch')||{}).value||'';const rowLimit=20;const wanted=new Set(p.supps);let items=S.filter(s=>wanted.has(s.n)&&match(s,q));items.sort((a,b)=>calcScore(b)-calcScore(a));const hasMore=items.length>20&&!q;const m=POP_META[key]||{};const shown=_popMenuLabel(p);const banner=_filterBanner('For '+escHtml(shown),items.length+' supplement'+(items.length===1?'':'s'),m.desc||'Supplements selected for this group based on clinical relevance and safety. Always consult a clinician for personalised guidance.',m.icon||'<circle cx="12" cy="12" r="10"/>');const html=items.length?`<div class="tier-sec">${banner}<div class="scards">${items.map((s,i)=>renderCard(s,hasMore&&i>=rowLimit?' tier-hidden':'')).join('')}</div>${hasMore?_loadMoreBtn('pop',items.length,rowLimit):''}</div>`:'<div class="empty">No supplements found for this group.</div>';document.getElementById('s-content').innerHTML=html;const content=document.getElementById('s-content');if(content){const stickyH=document.querySelector('.sticky-bar');const offset=stickyH?stickyH.getBoundingClientRect().bottom+12:128;const top=content.getBoundingClientRect().top+window.pageYOffset-offset;_scrollListAfterLoad(top);}}
 function sw(n){const p1=document.getElementById('p1'),p2=document.getElementById('p2');if(p1)p1.style.display=n===1?'block':'none';if(p2)p2.style.display=n===2?'block':'none';const tb1=document.getElementById('tb1'),tb2=document.getElementById('tb2');if(tb1){tb1.classList.toggle('active',n===1);tb1.setAttribute('aria-pressed',n===1);}if(tb2){tb2.classList.toggle('active',n===2);tb2.setAttribute('aria-pressed',n===2);}if(n===2&&typeof initAllTab==='function')initAllTab();/* Round-8: toggle a body class so the recently-viewed strip can be hidden via CSS whenever the profile view is active. */document.body.classList.toggle('on-profile',n===1);}
 let selectedConds=new Set();
 /* 2026-04-28 UX simplification (v2): surface ALL supplement-relevant conditions as

@@ -57,6 +57,7 @@ async function menuState(page, id) {
       overlaps,
       gap: listTop - menuBottom,
       height: menuRect.height,
+      width: menuRect.width,
       maxHeight: style.maxHeight,
       overflowY: style.overflowY,
       clips,
@@ -74,9 +75,15 @@ async function openMenu(page, id, projectName) {
   const state = await menuState(page, id);
   expect(state.open, id + ' opens').toBe(true);
   expect(state.expanded, id + ' aria-expanded').toBe('true');
-  expect(state.position, id + ' menu position').toBe('static');
-  expect(state.overlaps, id + ' menu overlaps the list').toBe(false);
-  expect(state.gap, id + ' menu gap above the list').toBeGreaterThanOrEqual(-1);
+  if (projectName === 'iphone') {
+    expect(state.position, id + ' menu position').toBe('static');
+    expect(state.overlaps, id + ' menu overlaps the list').toBe(false);
+    expect(state.gap, id + ' menu gap above the list').toBeGreaterThanOrEqual(-1);
+  } else {
+    expect(state.position, id + ' menu position').toBe('absolute');
+    expect(state.width, id + ' compact panel').toBeLessThanOrEqual(420);
+    expect(state.width, id + ' compact panel').toBeGreaterThanOrEqual(280);
+  }
   expect(state.height, id + ' menu height').toBeGreaterThan(40);
   expect(state.clips, id + ' ancestor clips the open menu').toEqual([]);
   expect(state.fitsWidth, id + ' menu fits the viewport width').toBe(true);
@@ -113,27 +120,31 @@ test.describe('homepage category menus', () => {
         return { w: Math.round(rect.width), h: Math.round(rect.height) };
       });
     });
-    expect(cells, 'four filter cells').toHaveLength(4);
-    for (const cell of cells) expect(cell.h, 'cell height').toBe(48);
-    for (const cell of cells) expect(Math.abs(cell.w - cells[0].w), 'equal cell widths').toBeLessThanOrEqual(1);
+    expect(cells, 'three filter tiles').toHaveLength(3);
+    for (const cell of cells) expect(cell.h, 'tile height').toBeGreaterThanOrEqual(88);
+    if (testInfo.project.name === 'desktop') {
+      for (const cell of cells) expect(Math.abs(cell.w - cells[0].w), 'equal tile widths').toBeLessThanOrEqual(1);
+    }
 
     const menus = await page.evaluate(() => {
       return [...document.querySelectorAll('#sfbar-main .cdd')].map((wrap) => ({
         id: wrap.id.replace(/-wrap$/, ''),
         items: [...wrap.querySelectorAll('.cdd-item')].map((item) => {
-          const labelEl = item.querySelector('.pop-lbl');
-          const label = (labelEl ? labelEl.textContent : item.textContent).trim().replace(/\s+/g, ' ');
+          const labelEl = item.querySelector('.art-name');
+          const raw = (labelEl ? labelEl.textContent : item.textContent).trim().replace(/\s+/g, ' ');
+          const label = raw.replace(/\s*\(\d+\)\s*$/, '');
           return { val: item.getAttribute('data-val'), label };
         }),
       }));
     });
-    expect(menus.map((menu) => menu.id)).toEqual(['cat-filter', 'pop-filter', 'sx-filter', 'art-filter']);
+    expect(menus.map((menu) => menu.id)).toEqual(['cat-filter', 'pop-filter', 'art-filter']);
     const total = menus.reduce((sum, menu) => sum + menu.items.length, 0);
     expect(total).toBeGreaterThan(40);
 
     const look = await page.evaluate(() => {
       const bar = document.getElementById('sfbar-main');
-      const barCs = getComputedStyle(bar);
+      const tile = bar.querySelector('.cdd-btn');
+      const tileCs = getComputedStyle(tile);
       const chevs = [...bar.querySelectorAll('.cdd-chev')].map((el) => {
         const s = getComputedStyle(el);
         const r = el.getBoundingClientRect();
@@ -141,16 +152,15 @@ test.describe('homepage category menus', () => {
       });
       const research = document.querySelector('#art-filter-wrap .cdd-lbl');
       return {
-        borders: [barCs.borderTopWidth, barCs.borderRightWidth, barCs.borderBottomWidth, barCs.borderLeftWidth],
-        borderColor: barCs.borderTopColor,
+        borders: [tileCs.borderTopWidth, tileCs.borderRightWidth, tileCs.borderBottomWidth, tileCs.borderLeftWidth],
+        borderColor: tileCs.borderTopColor,
         chevs,
         researchColor: getComputedStyle(research).color,
         open: bar.querySelectorAll('.cdd-menu.open').length,
       };
     });
-    expect(look.borders, 'outer border').toEqual(['1px', '1px', '1px', '1px']);
-    expect(look.borderColor, 'outer border color').toBe('rgb(220, 218, 215)');
-    expect(look.chevs, 'one chevron per cell').toHaveLength(4);
+    expect(look.borders, 'tile border').toEqual(['1px', '1px', '1px', '1px']);
+    expect(look.chevs, 'one chevron per tile').toHaveLength(3);
     for (const chev of look.chevs) {
       expect(chev.display, 'chevron display').not.toBe('none');
       expect(chev.visibility, 'chevron visibility').not.toBe('hidden');
@@ -237,11 +247,9 @@ test.describe('homepage category menus', () => {
               researchShadow: getComputedStyle(researchBtn).boxShadow,
             };
           });
-          expect(selected.shadow, 'selected 3px underline').toBe('rgb(21, 90, 80) 0px -3px 0px 0px inset');
           expect(selected.color, 'selected label').toBe('rgb(21, 90, 80)');
           expect(selected.researchOn, 'Research stays unselected').toBe(false);
           expect(selected.researchColor, 'Research is not teal when unselected').toBe('rgb(12, 10, 9)');
-          expect(selected.researchShadow, 'Research has no underline').toBe('none');
         }
         expect(results.empty, where + ' empty state').toBe(false);
         expect(results.total, where + ' result count').toBeGreaterThan(0);
@@ -249,7 +257,7 @@ test.describe('homepage category menus', () => {
         expect(results.heading.length, where + ' heading').toBeGreaterThan(0);
         expect(results.categoriesOk, where + ' article categories').toBe(true);
         if (menu.id === 'cat-filter') expect(results.heading, where).toContain(item.label);
-        if (menu.id === 'pop-filter' || menu.id === 'sx-filter') {
+        if (menu.id === 'pop-filter') {
           expect(results.heading.toLowerCase(), where).toContain(item.label.toLowerCase());
         }
 
