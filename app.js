@@ -5191,20 +5191,64 @@ const TIER_META={
 };
 function _filterBanner(title,lead,desc,icon,accentKey){const cls=accentKey?' head-'+accentKey:'';return`<div class="pop-head${cls}"><div class="pop-head-ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${icon}</svg></div><div class="pop-head-mid"><div class="pop-head-lbl">${escHtml(lead)}</div><div class="pop-head-t">${title}</div><div class="pop-head-m">${escHtml(desc)}</div></div></div>`;}
 var _DD_ICONS={
-  'cat-filter':'<svg class="cdd-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/></svg>',
-  'pop-filter':'<svg class="cdd-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>',
+  'cat-filter':'<svg class="cdd-ico" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.1" fill="currentColor" stroke="none"/></svg>',
+  'pop-filter':'<svg class="cdd-ico" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8.5" cy="7.5" r="3.5"/><path d="M2.5 20v-1.5a6 6 0 0 1 12 0V20"/><circle cx="17" cy="8.5" r="2.75"/><path d="M17.5 14a4.5 4.5 0 0 1 4 4.5V20"/></svg>',
   'sx-filter':'<svg class="cdd-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>',
-  // 2026-05-21 — fourth filter pill: Articles. Icon mirrors the "article" / chat-bubble glyph used on the Research page header so the visual vocabulary matches.
-  'art-filter':'<svg class="cdd-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h13a3 3 0 013 3v10a3 3 0 01-3 3H8l-4 3z"/><line x1="8" y1="9" x2="16" y2="9"/><line x1="8" y1="13" x2="13" y2="13"/></svg>'
+  'art-filter':'<svg class="cdd-ico" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6.2L4.6 18.4A1.7 1.7 0 0 0 6.1 21h11.8a1.7 1.7 0 0 0 1.5-2.6L14 9.2V3"/><path d="M7.5 14.5h9"/></svg>'
 };
+var _DD_TILES={
+  'cat-filter':{title:"What's your goal?",desc:'Find supplements for your goals.',action:'Choose a goal',menu:'Goal',examples:[['Sleep','cat','sleep'],['Focus','cat','focus'],['Joints','cat','joints']]},
+  'pop-filter':{title:"Who's it for?",desc:'Narrow results to your life stage.',action:'Choose a group',menu:'Age & Sex',examples:[['Children','pop','children'],['Pregnancy','pop','pregnant'],['65+','open-pop','pop-filter']]},
+  'art-filter':{title:'What do you want to read?',desc:'See what the research supports.',action:'Browse research',menu:'Research',examples:[['Guide','art','guide'],['Safety Alert','art','safety'],['Top 10','art','quickread']]}
+};
+function _ddExamples(tile){
+  return tile.examples.map(function(ex,i){
+    var sep=i?'<span class="cdd-dot" aria-hidden="true"> · </span>':'';
+    return sep+'<button type="button" class="cdd-ex" onclick="event.stopPropagation();_ssPickShortcut(\''+ex[1]+'\',\''+ex[2]+'\')">'+ex[0]+'</button>';
+  }).join('');
+}
 function _dd(id,label,desc,opts,onSelect){
   const icoHtml=_DD_ICONS[id]||'';
-  const safe=String(label).replace(/"/g,'&quot;');
+  const tile=_DD_TILES[id]||{title:label,desc:desc||'',action:label,menu:label,examples:[]};
+  const safe=String(tile.menu||label).replace(/"/g,'&quot;');
   return`<div class="cdd" id="${id}-wrap">
-    <button type="button" class="cdd-btn" aria-haspopup="menu" aria-expanded="false" aria-controls="${id}-menu" onclick="toggleDD('${id}')">${icoHtml}<span class="cdd-copy"><span class="cdd-lbl">${label}</span><span class="cdd-desc">${desc||''}</span></span><svg class="cdd-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <div class="cdd-card">
+      <div class="cdd-head"><span class="cdd-iconbox">${icoHtml}</span><span class="cdd-lbl">${tile.title}</span></div>
+      <span class="cdd-desc">${tile.desc}</span>
+      <div class="cdd-examples">${_ddExamples(tile)}</div>
+      <button type="button" class="cdd-btn" aria-haspopup="menu" aria-expanded="false" aria-controls="${id}-menu" onclick="toggleDD('${id}')"><span class="cdd-action">${tile.action}</span><svg class="cdd-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+    </div>
     <div class="cdd-menu" id="${id}-menu" role="menu" aria-label="${safe}">${opts.map(o=>`<div class="cdd-item" role="menuitem" tabindex="-1" data-val="${o.val}" onclick="${onSelect}('${o.val}');closeDD('${id}')">${o.label}</div>`).join('')}</div>
   </div>`;
 }
+function _ssPickShortcut(kind,val){
+  if(kind==='open-pop'){
+    if(typeof _allTabInit!=='undefined'&&_allTabInit&&typeof toggleDD==='function'){toggleDD('pop-filter');return;}
+    window.__ssPendingFilter='pop-filter';
+    if(typeof window.__ssLoadHome==='function')window.__ssLoadHome();
+    return;
+  }
+  if(typeof _allTabInit==='undefined'||!_allTabInit){
+    window.__ssPendingPick={kind:kind,val:val};
+    if(typeof window.__ssLoadHome==='function')window.__ssLoadHome();
+    return;
+  }
+  document.querySelectorAll('.cdd-menu.open').forEach(function(m){
+    closeDD(m.id.replace(/-menu$/,''));
+  });
+  if(kind==='cat')_catPick(val);
+  else if(kind==='pop')_popPick(val);
+  else if(kind==='art')_artPick(val);
+}
+window._ssPickShortcut=_ssPickShortcut;
+window.__ssPickShortcut=_ssPickShortcut;
+function _ssApplyPendingPick(){
+  var pending=window.__ssPendingPick;
+  if(!pending||typeof _allTabInit==='undefined'||!_allTabInit)return;
+  window.__ssPendingPick=null;
+  _ssPickShortcut(pending.kind,pending.val);
+}
+window._ssApplyPendingPick=_ssApplyPendingPick;
 
 function _cddPark(){}
 function _cddUnpark(){}
@@ -5269,8 +5313,22 @@ function _cddKey(e){
   else if((e.key==='Enter'||e.key===' ')&&i>=0){e.preventDefault();items[i].click();}
 }
 document.addEventListener('keydown',_cddKey);
-function _ddLabel(id,txt){const lbl=document.querySelector('#'+id+'-wrap .cdd-lbl');if(lbl)lbl.textContent=txt;}
-function _ddActive(id){document.querySelectorAll('.cdd-btn').forEach(b=>b.classList.remove('on'));if(!id)return;const btn=document.querySelector('#'+id+'-wrap .cdd-btn');if(btn)btn.classList.add('on');}
+function _ddLabel(id,txt){
+  const wrap=document.getElementById(id+'-wrap');
+  const lbl=wrap&&wrap.querySelector('.cdd-lbl');
+  if(!lbl)return;
+  const tile=_DD_TILES[id];
+  lbl.textContent=tile?tile.title:txt;
+}
+function _ddActive(id){
+  document.querySelectorAll('.cdd-btn').forEach(b=>b.classList.remove('on'));
+  document.querySelectorAll('#sfbar-main .cdd').forEach(w=>w.classList.remove('cdd-on'));
+  if(!id)return;
+  const wrap=document.querySelector('#'+id+'-wrap');
+  const btn=wrap&&wrap.querySelector('.cdd-btn');
+  if(btn)btn.classList.add('on');
+  if(wrap)wrap.classList.add('cdd-on');
+}
 function _closeCddOutside(e){
   if(e.target.closest&&(e.target.closest('.cdd')||e.target.closest('.cdd-menu')))return;
   document.querySelectorAll('.cdd-menu.open').forEach(m=>{
@@ -5443,7 +5501,7 @@ function initAllTab(){
   });
   sfbar.innerHTML=_dd('cat-filter','Goal','Sleep, focus, joints, mood',catOpts,'_catPick')+_dd('pop-filter','Age & Sex','Kids, adults, 50+, pregnancy',popOpts,'_popPick')+_dd('art-filter','Research','Guides, top 10 lists, safety alerts',artOpts,'_artPick');
   _catPick('__trending__');
-  _ddLabel('cat-filter','Goal');
+  _ddLabel('cat-filter',"What's your goal?");
   _ddActive(null);
   _initialLoad=false;
   _applyFilterFromUrl();
@@ -5451,6 +5509,7 @@ function initAllTab(){
     toggleDD(window.__ssPendingFilter);
     window.__ssPendingFilter=null;
   }
+  _ssApplyPendingPick();
 }
 window.addEventListener('hashchange',function(){
   if(typeof _allTabInit!=='undefined'&&_allTabInit)_applyFilterFromUrl();
